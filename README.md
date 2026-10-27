@@ -1,22 +1,15 @@
 <p align="center">
-  <img src="assets/cursor_cli_sdk.svg" alt="CursorCliSdk" width="200" height="200">
+  <img src="assets/cursor_cli_sdk.svg" alt="CursorCliSdk" width="200"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/grok_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fgrok__cli__sdk-24292e?logo=github" alt="GitHub"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <a href="https://github.com/nshkrdotcom/cursor_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fcursor_cli_sdk-24292e?logo=github" alt="GitHub"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
 </p>
 
 # CursorCliSdk
 
-> **CursorCliSdk is being retired.** Version 0.4.2 is the final release of `cursor_cli_sdk`.
-> It has the same runtime as 0.4.1. For Grok, use [`grok_cli_sdk`](https://hex.pm/packages/grok_cli_sdk)
-> 0.5.0 or later. See the [GitHub repository](https://github.com/nshkrdotcom/grok_cli_sdk)
-> and [HexDocs](https://hexdocs.pm/grok_cli_sdk/) for setup and examples.
->
-> Migrating changes the CLI from `agent` to `grok`, the module from `CursorCliSdk`
-> to `GrokCliSdk`, and the provider from `:cursor` to `:grok`. Existing Cursor
-> integrations can stay on this package while planning the switch.
+Next release: **0.4.2** (unreleased).
 
 Elixir SDK for the Cursor Agent CLI (`agent`). It runs Cursor's headless
 stream-json mode through `cli_subprocess_core`, projects NDJSON into typed
@@ -73,7 +66,7 @@ standalone options. Authenticate with Cursor's CLI login flow or materialize
 `CURSOR_API_KEY` through `CursorCliSdk.Options.api_key`, `Options.env`, or a
 governed launch authority.
 
-The package depends on `cli_subprocess_core ~> 0.9.3`. That lower package must
+The package depends on `cli_subprocess_core ~> 0.9.5`. That lower package must
 be available before a Hex-only installation can resolve.
 
 ## Authentication
@@ -205,7 +198,3 @@ See [ASM Integration](guides/asm-integration.md).
 - [Cursor CLI documentation](https://cursor.com/docs/cli/overview)
 - [cli_subprocess_core](https://github.com/nshkrdotcom/cli_subprocess_core)
 - [agent_session_manager](https://github.com/nshkrdotcom/agent_session_manager)
-
-## License
-
-Licensed under the [MIT License](LICENSE).
