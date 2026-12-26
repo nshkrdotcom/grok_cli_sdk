@@ -17,6 +17,9 @@ mix run examples/grok_4_7_low.exs
 mix run examples/model_selection.exs -- --model grok-4.7 --effort low
 ```
 
+Live examples default to `grok-4.7` and `--reasoning-effort low`.
+`simple_stream.exs` prints assistant deltas as they arrive.
+
 Run all examples:
 
 ```bash
@@ -51,8 +54,8 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 
 | Example | SDK surface |
 | --- | --- |
-| `simple_stream.exs` | `CursorCliSdk.execute/2`, typed stream projection |
-| `sync_run.exs` | `CursorCliSdk.run/2` blocking API |
+| `simple_stream.exs` | Live `CursorCliSdk.execute/2` stream that prints `1 2 3` deltas as they arrive |
+| `sync_run.exs` | `CursorCliSdk.run/2` blocking API on `grok-4.7` low |
 | `grok_4_7_low.exs` | Live Grok CLI run pinned to `grok-4.7` and `--reasoning-effort low` |
 | `model_selection.exs` | `CursorCliSdk.Models`, model validation, `--model` rendering |
 | `mode_agent_plan_ask.exs` | `Options.mode` rendering |

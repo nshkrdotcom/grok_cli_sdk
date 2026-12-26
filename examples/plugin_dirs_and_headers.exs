@@ -5,14 +5,14 @@ alias CursorCliSdk.Examples.Helper
 config = Helper.parse!()
 Helper.print_header("plugin_dirs_and_headers", config)
 
-plugin_dir = Helper.tmp_dir!("cursor-plugin")
+plugin_dir = Helper.tmp_dir!("grok-plugin")
 
 args =
   Helper.render_args(
     config,
-    [plugin_dirs: [plugin_dir], headers: [{"X-Example", "cursor"}]],
+    [plugin_dirs: [plugin_dir], headers: [{"X-Example", "grok"}]],
     "Plugin/header render"
   )
 
 Helper.assert_arg_pair(args, "--plugin-dir", plugin_dir)
-Helper.assert_arg_pair(args, "--header", "X-Example: cursor")
+Helper.assert_arg_pair(args, "--header", "X-Example: grok")

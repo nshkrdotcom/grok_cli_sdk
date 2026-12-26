@@ -103,13 +103,27 @@ See [Authentication](guides/authentication.md) and
 Streaming:
 
 ```elixir
-options = CursorCliSdk.Options.new!(permission_mode: :bypass)
+options =
+  CursorCliSdk.Options.new!(
+    model: "grok-4.7",
+    reasoning_effort: "low",
+    permission_mode: :bypass
+  )
 
-CursorCliSdk.execute("Reply with exactly: OK", options)
-|> Enum.each(fn event ->
-  IO.inspect(event)
+CursorCliSdk.execute(
+  "Count from 1 to 3. Reply with only those three numbers, one per line.",
+  options
+)
+|> Enum.each(fn
+  %CursorCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
+    IO.write(text)
+
+  _event ->
+    :ok
 end)
 ```
+
+Run the live version with `mix run examples/simple_stream.exs`.
 
 Synchronous:
 

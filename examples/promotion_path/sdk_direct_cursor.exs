@@ -6,7 +6,7 @@ config = Helper.parse!()
 Helper.print_header("promotion_path/sdk_direct_cursor", config)
 
 Helper.assert_exact_text(
-  CursorCliSdk.run("Reply with exactly: CURSOR_SDK_DIRECT_OK", Helper.options(config)),
-  "CURSOR_SDK_DIRECT_OK",
+  CursorCliSdk.run("Reply with exactly: GROK_SDK_DIRECT_OK", Helper.options(config)),
+  "GROK_SDK_DIRECT_OK",
   "sdk_direct_text"
 )

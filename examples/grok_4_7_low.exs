@@ -18,7 +18,7 @@ Helper.print_header("grok_4_7_low", config)
 
 prompt =
   case config.prompt do
-    "Reply with exactly: CURSOR_SDK_EXAMPLE_OK" ->
+    "Reply with exactly: GROK_SDK_EXAMPLE_OK" ->
       "What is the capital of France? Reply with only the city name."
 
     other ->

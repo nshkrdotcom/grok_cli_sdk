@@ -7,7 +7,7 @@ Helper.print_header("model_selection", config)
 
 {:ok, models} = CursorCliSdk.Models.list(Helper.command_opts(config))
 default_model = Enum.find_value(models, fn model -> if model.default?, do: model.id end)
-selected_model = config.model || default_model || "auto"
+selected_model = config.model || default_model || "grok-4.7"
 
 IO.puts("model_count=#{length(models)}")
 IO.puts("requested_model=#{selected_model}")

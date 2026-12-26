@@ -5,7 +5,7 @@ alias CursorCliSdk.Examples.Helper
 config = Helper.parse!()
 Helper.print_header("worktree_options", config)
 
-repo = Helper.tmp_dir!("cursor-worktree")
+repo = Helper.tmp_dir!("grok-worktree")
 {_, 0} = System.cmd("git", ["init"], cd: repo, stderr_to_stdout: true)
 
 args =

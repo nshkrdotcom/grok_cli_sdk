@@ -5,7 +5,7 @@ case Options.new(timeout_ms: 0) do
   {:ok, _options} -> Mix.raise("expected invalid options error")
 end
 
-case Command.version(cli_command: "/definitely/not/cursor-agent") do
+case Command.version(cli_command: "/definitely/not/grok") do
   {:error, error} ->
     IO.puts("command_error_kind=#{inspect(error.kind)}")
     IO.puts("command_error=#{Exception.message(error)}")

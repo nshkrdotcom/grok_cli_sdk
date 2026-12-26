@@ -3,14 +3,27 @@
 `CursorCliSdk.execute/2` returns a lazy stream of typed events.
 
 ```elixir
-stream =
-  CursorCliSdk.execute(
-    "Reply with exactly: OK",
-    CursorCliSdk.Options.new!(permission_mode: :bypass)
+options =
+  CursorCliSdk.Options.new!(
+    model: "grok-4.7",
+    reasoning_effort: "low",
+    permission_mode: :bypass
   )
 
-Enum.to_list(stream)
+CursorCliSdk.execute(
+  "Count from 1 to 3. Reply with only those three numbers, one per line.",
+  options
+)
+|> Enum.each(fn
+  %CursorCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
+    IO.write(text)
+
+  _event ->
+    :ok
+end)
 ```
+
+The checked live example is `mix run examples/simple_stream.exs`.
 
 ## Event Projection
 
@@ -28,7 +41,7 @@ SDK structs:
 
 ## Assistant Deltas and Final Snapshots
 
-Cursor can emit partial assistant text and final assistant snapshots. The core
+Grok can emit partial assistant text and final assistant snapshots. The core
 profile tags final snapshots so the SDK can expose deltas without duplicating
 the final text. Use `MessageEvent.delta?` to distinguish streamed text from a
 final assistant snapshot.

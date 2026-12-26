@@ -25,11 +25,19 @@ end
 ## Stream Events
 
 ```elixir
-options = CursorCliSdk.Options.new!(permission_mode: :bypass)
+options =
+  CursorCliSdk.Options.new!(
+    model: "grok-4.7",
+    reasoning_effort: "low",
+    permission_mode: :bypass
+  )
 
-CursorCliSdk.execute("Reply with exactly: OK", options)
+CursorCliSdk.execute(
+  "Count from 1 to 3. Reply with only those three numbers, one per line.",
+  options
+)
 |> Enum.each(fn
-  %CursorCliSdk.Types.MessageEvent{role: :assistant, content: text} ->
+  %CursorCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
     IO.write(text)
 
   _event ->

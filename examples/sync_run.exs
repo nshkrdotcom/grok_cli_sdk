@@ -6,7 +6,7 @@ config = Helper.parse!()
 Helper.print_header("sync_run", config)
 
 Helper.assert_exact_text(
-  CursorCliSdk.run("Reply with exactly: CURSOR_SDK_RUN_OK", Helper.options(config)),
-  "CURSOR_SDK_RUN_OK",
+  CursorCliSdk.run("Reply with exactly: GROK_SDK_RUN_OK", Helper.options(config)),
+  "GROK_SDK_RUN_OK",
   "run_text"
 )

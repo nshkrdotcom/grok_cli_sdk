@@ -38,6 +38,7 @@ Examples:
   bash examples/run_all.sh promotion_path/sdk_direct_cursor --cwd /repo
   bash examples/run_all.sh --cli-command /path/to/grok
   bash examples/run_all.sh grok_4_7_low --model grok-4.7 --effort low
+  bash examples/run_all.sh simple_stream --model grok-4.7 --effort low
 EOF
 }
 

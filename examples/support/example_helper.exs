@@ -1,7 +1,9 @@
 defmodule CursorCliSdk.Examples.Helper do
   @moduledoc false
 
-  @default_prompt "Reply with exactly: CURSOR_SDK_EXAMPLE_OK"
+  @default_prompt "Reply with exactly: GROK_SDK_EXAMPLE_OK"
+  @default_model "grok-4.7"
+  @default_reasoning_effort "low"
   @ssh_options %{"BatchMode" => "yes", "ConnectTimeout" => 10}
 
   def parse!(argv \\ System.argv()) do
@@ -9,8 +11,8 @@ defmodule CursorCliSdk.Examples.Helper do
     |> parse_args(%{
       cwd: nil,
       cli_command: nil,
-      model: nil,
-      reasoning_effort: nil,
+      model: @default_model,
+      reasoning_effort: @default_reasoning_effort,
       prompt: @default_prompt,
       danger_full_access?: false,
       ssh_host: nil,
@@ -127,7 +129,9 @@ defmodule CursorCliSdk.Examples.Helper do
   defp parse_args([], config), do: config
 
   defp parse_args(["--cwd", value | rest], config), do: parse_args(rest, %{config | cwd: value})
-  defp parse_args(["--cwd=" <> value | rest], config), do: parse_args(rest, %{config | cwd: value})
+
+  defp parse_args(["--cwd=" <> value | rest], config),
+    do: parse_args(rest, %{config | cwd: value})
 
   defp parse_args(["--cli-command", value | rest], config),
     do: parse_args(rest, %{config | cli_command: value})
@@ -135,8 +139,11 @@ defmodule CursorCliSdk.Examples.Helper do
   defp parse_args(["--cli-command=" <> value | rest], config),
     do: parse_args(rest, %{config | cli_command: value})
 
-  defp parse_args(["--model", value | rest], config), do: parse_args(rest, %{config | model: value})
-  defp parse_args(["--model=" <> value | rest], config), do: parse_args(rest, %{config | model: value})
+  defp parse_args(["--model", value | rest], config),
+    do: parse_args(rest, %{config | model: value})
+
+  defp parse_args(["--model=" <> value | rest], config),
+    do: parse_args(rest, %{config | model: value})
 
   defp parse_args(["--effort", value | rest], config),
     do: parse_args(rest, %{config | reasoning_effort: value})
@@ -185,8 +192,10 @@ defmodule CursorCliSdk.Examples.Helper do
 
   defp parse_args([unknown | _rest], _config), do: Mix.raise("unknown example flag: #{unknown}")
 
-  defp validate_ssh!(%{ssh_host: nil, ssh_user: nil, ssh_port: nil, ssh_identity_file: nil} = config),
-    do: config
+  defp validate_ssh!(
+         %{ssh_host: nil, ssh_user: nil, ssh_port: nil, ssh_identity_file: nil} = config
+       ),
+       do: config
 
   defp validate_ssh!(%{ssh_host: nil}), do: Mix.raise("SSH flags require --ssh-host")
   defp validate_ssh!(config), do: config

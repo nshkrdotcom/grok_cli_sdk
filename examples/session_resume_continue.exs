@@ -5,10 +5,10 @@ alias CursorCliSdk.Examples.Helper
 config = Helper.parse!()
 Helper.print_header("session_resume_continue", config)
 
-resume_args = Helper.render_args(config, [resume: "cursor-session-example"], "Resume render")
+resume_args = Helper.render_args(config, [resume: "grok-session-example"], "Resume render")
 continue_args = Helper.render_args(config, [continue: true], "Continue render")
 
-Helper.assert_arg_pair(resume_args, "--resume", "cursor-session-example")
+Helper.assert_arg_pair(resume_args, "--resume", "grok-session-example")
 Helper.assert_arg(continue_args, "--continue")
 
 case CursorCliSdk.Session.list_sessions(Helper.command_opts(config)) do
