@@ -18,7 +18,17 @@ defmodule GrokCliSdk.ArgBuilderTest do
         worktree_base: "main",
         skip_worktree_setup: true,
         plugin_dirs: ["plugins/a", "plugins/b"],
-        headers: [{"X-Test", "1"}]
+        headers: [{"X-Test", "1"}],
+        output_schema: %{
+          "type" => "object",
+          "properties" => %{"answer" => %{"type" => "string"}},
+          "required" => ["answer"]
+        },
+        max_turns: 2,
+        tools: ["read_file", "grep"],
+        disallowed_tools: ["web_search"],
+        allow: ["Bash(echo*)"],
+        deny: ["Bash(rm*)"]
       }
       |> Options.validate!()
 
@@ -39,7 +49,13 @@ defmodule GrokCliSdk.ArgBuilderTest do
                worktree_base: opts.worktree_base,
                skip_worktree_setup: opts.skip_worktree_setup,
                plugin_dirs: opts.plugin_dirs,
-               headers: opts.headers
+               headers: opts.headers,
+               output_schema: opts.output_schema,
+               max_turns: opts.max_turns,
+               tools: opts.tools,
+               disallowed_tools: opts.disallowed_tools,
+               allow: opts.allow,
+               deny: opts.deny
              )
 
     assert ArgBuilder.build_args(opts, prompt) == core_invocation.args

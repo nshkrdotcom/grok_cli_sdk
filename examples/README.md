@@ -19,6 +19,11 @@ mix run examples/model_selection.exs -- --model grok-4.7 --effort low
 
 Live examples default to `grok-4.7` and `--reasoning-effort low`.
 `simple_stream.exs` prints assistant deltas as they arrive.
+`structured_output.exs` requests `--json-schema` and reads
+`ResultEvent.object`. Cursor-managed Grok login rejects that flag; a live
+schema run needs xAI authentication. `headless_tools.exs` exercises
+`--tools`, `--disallowed-tools`, `--allow`, `--deny`, and `--max-turns`.
+`session_resume_continue.exs` resumes a live session by id.
 
 Run all examples:
 
@@ -57,10 +62,12 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `simple_stream.exs` | Live `GrokCliSdk.execute/2` stream that prints `1 2 3` deltas as they arrive |
 | `sync_run.exs` | `GrokCliSdk.run/2` blocking API on `grok-4.7` low |
 | `grok_4_7_low.exs` | Live Grok CLI run pinned to `grok-4.7` and `--reasoning-effort low` |
+| `structured_output.exs` | Live `--json-schema` run that reads `ResultEvent.object` |
+| `headless_tools.exs` | Live headless tool allowlist, denylist, permission rules, and `--max-turns` |
 | `model_selection.exs` | `GrokCliSdk.Models`, model validation, `--model` rendering |
 | `mode_agent_plan_ask.exs` | `Options.mode` rendering |
 | `permission_and_trust.exs` | permission mode and trust flag rendering |
-| `session_resume_continue.exs` | session list, resume, and continue option rendering |
+| `session_resume_continue.exs` | Live session list plus resume-by-id continuation |
 | `typed_events_tooling.exs` | typed event parsing for init/message/thinking/tool/result events |
 | `mcp_helpers.exs` | `GrokCliSdk.MCP.list/1` and `approve_mcps` rendering |
 | `worktree_options.exs` | worktree flags and temp git workspace setup |

@@ -47,4 +47,17 @@ defmodule GrokCliSdk.TypesTest do
     assert Enum.any?(events, &match?(%ToolUseEvent{tool_name: "shell"}, &1))
     assert Enum.any?(events, &match?(%ToolResultEvent{tool_call_id: "tool-grok-1"}, &1))
   end
+
+  test "parse_event/1 lifts structured_output onto ResultEvent.object" do
+    line =
+      Jason.encode!(%{
+        "type" => "result",
+        "subtype" => "success",
+        "is_error" => false,
+        "result" => "{\"answer\":\"Paris\"}",
+        "structured_output" => %{"answer" => "Paris"}
+      })
+
+    assert {:ok, [%ResultEvent{object: %{"answer" => "Paris"}}]} = Types.parse_event(line)
+  end
 end

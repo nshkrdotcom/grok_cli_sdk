@@ -142,6 +142,7 @@ defmodule GrokCliSdk.Types do
         status: payload.status,
         stop_reason: payload.stop_reason,
         result: Map.get(output, :result, Map.get(output, "result")),
+        object: payload.object,
         usage: usage,
         duration_ms: Map.get(output, :duration_ms, Map.get(output, "duration_ms")),
         metadata: payload.metadata,

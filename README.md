@@ -25,6 +25,45 @@ Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
 into typed Elixir events, exposes synchronous and streaming APIs, and provides
 governed launch, MCP, model, session, and ASM integration helpers.
 
+## GROK ROADMAP
+
+As of 2026-12-25 this roadmap is based on
+[xai-org/grok-build](https://github.com/xai-org/grok-build)
+`SOURCE_REV` `559751fdcec02d413e4c57c8832ab275e4f44980` (clone HEAD
+`2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8`, 2026-09-29) and installed CLI
+`grok 2.0.25 (d45bc0d81417, public 1.0.116)`.
+
+**In this 0.5.0 checkout**
+
+- Headless `stream-json`, `grok-4.7`, `--reasoning-effort`, streaming deltas
+- `--json-schema` structured output, lifted onto `ResultEvent.object`
+- Headless `--tools`, `--disallowed-tools`, `--allow`, `--deny`, `--max-turns`
+- Session resume/continue in the SDK, and ASM exact continuation for `:grok`
+
+`--json-schema` is a CLI contract. Cursor-managed Grok login rejects it; a
+live schema run needs xAI authentication (`XAI_API_KEY` or equivalent).
+
+**Deferred: ACP**
+
+ACP (`grok agent stdio`) is a long-lived JSON-RPC session, not another
+headless flag. Do not pile it into `grok_cli_sdk` alone. Generic ACP framing,
+session lifecycle, and permission round-trips belong in `cli_subprocess_core`
+or in a shared layer between core and the provider SDKs, so
+`agent_session_manager` can stay a session runtime. Whether that shared layer
+should be a new package is still open. Anything reusable by more than one SDK
+should be built once, in the generic owner.
+
+**Later CLI / SDK work**
+
+- `--prompt-file` and `--prompt-json`
+- Optional `streaming-json` decoder beside the current `stream-json` parser
+- MCP `add` / `remove` / `doctor`; sessions `search` / `delete`
+- `--disable-web-search`, `--no-subagents`, `--agent`, `--agents`
+
+**Out of scope**
+
+- xAI Python/TypeScript model-API SDKs, cloud agents, and the Grok TUI
+
 ## Documentation Menu
 
 - [Getting Started](guides/getting-started.md)
@@ -43,6 +82,7 @@ governed launch, MCP, model, session, and ASM integration helpers.
 - [Testing](guides/testing.md)
 - [Provider Behavior Manifest](guides/provider_behavior_manifest.md)
 - [Examples](examples/README.md)
+- [GROK ROADMAP](#grok-roadmap)
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
 

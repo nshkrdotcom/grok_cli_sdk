@@ -10,6 +10,8 @@ EXAMPLES=(
   "simple_stream"
   "sync_run"
   "grok_4_7_low"
+  "structured_output"
+  "headless_tools"
   "model_selection"
   "mode_agent_plan_ask"
   "permission_and_trust"

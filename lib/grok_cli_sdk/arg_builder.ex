@@ -21,6 +21,12 @@ defmodule GrokCliSdk.ArgBuilder do
     |> add_flag("--skip-worktree-setup", opts.skip_worktree_setup)
     |> add_repeat("--plugin-dir", opts.plugin_dirs)
     |> add_headers(opts.headers)
+    |> add_json_pair("--json-schema", opts.output_schema)
+    |> add_pair("--max-turns", opts.max_turns)
+    |> add_delimited("--tools", opts.tools)
+    |> add_delimited("--disallowed-tools", opts.disallowed_tools)
+    |> add_repeat("--allow", opts.allow)
+    |> add_repeat("--deny", opts.deny)
     |> add_permission(opts.permission_mode)
     |> Kernel.++([prompt])
   end
@@ -76,6 +82,23 @@ defmodule GrokCliSdk.ArgBuilder do
       value, acc when is_binary(value) and value != "" -> acc ++ [flag, value]
       _other, acc -> acc
     end)
+  end
+
+  defp add_delimited(args, _flag, []), do: args
+
+  defp add_delimited(args, flag, values) when is_list(values) do
+    joined =
+      values
+      |> Enum.filter(&(is_binary(&1) and &1 != ""))
+      |> Enum.join(",")
+
+    if joined == "", do: args, else: args ++ [flag, joined]
+  end
+
+  defp add_json_pair(args, _flag, nil), do: args
+
+  defp add_json_pair(args, flag, value) when is_map(value) do
+    args ++ [flag, Jason.encode!(value)]
   end
 
   defp add_headers(args, headers) when is_list(headers) do

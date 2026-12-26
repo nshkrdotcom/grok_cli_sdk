@@ -33,6 +33,12 @@ defmodule GrokCliSdk.Schema.Options do
         skip_worktree_setup: Zoi.default(Zoi.optional(Zoi.nullish(Zoi.boolean())), false),
         plugin_dirs: Conventions.string_list([]),
         headers: Zoi.default(Zoi.optional(Zoi.nullish(Zoi.array(Zoi.any()))), []),
+        output_schema: Conventions.optional_any(),
+        max_turns: Zoi.optional(Zoi.nullish(Zoi.integer() |> Zoi.min(1))),
+        tools: Conventions.string_list([]),
+        disallowed_tools: Conventions.string_list([]),
+        allow: Conventions.string_list([]),
+        deny: Conventions.string_list([]),
         timeout_ms: positive_integer_schema(:timeout_ms, Configuration.default_timeout_ms()),
         max_stderr_buffer_bytes:
           positive_integer_schema(
@@ -192,11 +198,24 @@ defmodule GrokCliSdk.Schema.Options do
       skip_worktree_setup: Map.get(parsed, :skip_worktree_setup, false),
       plugin_dirs: Map.get(parsed, :plugin_dirs, []),
       headers: Map.get(parsed, :headers, []),
+      output_schema: normalize_output_schema(Map.get(parsed, :output_schema)),
+      max_turns: Map.get(parsed, :max_turns),
+      tools: Map.get(parsed, :tools, []),
+      disallowed_tools: Map.get(parsed, :disallowed_tools, []),
+      allow: Map.get(parsed, :allow, []),
+      deny: Map.get(parsed, :deny, []),
       timeout_ms: Map.get(parsed, :timeout_ms, Configuration.default_timeout_ms()),
       max_stderr_buffer_bytes:
         Map.get(parsed, :max_stderr_buffer_bytes, Configuration.max_stderr_buffer_size()),
       env: Map.get(parsed, :env, %{})
     }
+  end
+
+  defp normalize_output_schema(nil), do: nil
+  defp normalize_output_schema(schema) when is_map(schema), do: schema
+
+  defp normalize_output_schema(other) do
+    raise ArgumentError, "output_schema must be a map, got #{inspect(other)}"
   end
 
   defp blank_to_nil(value) when value in [nil, ""], do: nil

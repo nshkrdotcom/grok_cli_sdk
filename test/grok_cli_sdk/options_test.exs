@@ -44,4 +44,33 @@ defmodule GrokCliSdk.OptionsTest do
       Options.validate!(%Options{permission_mode: :everything})
     end
   end
+
+  test "new/1 accepts structured-output and headless tool controls" do
+    schema = %{
+      "type" => "object",
+      "properties" => %{"answer" => %{"type" => "string"}},
+      "required" => ["answer"]
+    }
+
+    assert {:ok, %Options{} = opts} =
+             Options.new(
+               output_schema: schema,
+               max_turns: 2,
+               tools: ["read_file", "grep"],
+               disallowed_tools: ["web_search"],
+               allow: ["Bash(echo*)"],
+               deny: ["Bash(rm*)"]
+             )
+
+    assert opts.output_schema == schema
+    assert opts.max_turns == 2
+    assert opts.tools == ["read_file", "grep"]
+    assert opts.disallowed_tools == ["web_search"]
+    assert opts.allow == ["Bash(echo*)"]
+    assert opts.deny == ["Bash(rm*)"]
+  end
+
+  test "new/1 rejects a non-map output schema" do
+    assert {:error, %ArgumentError{}} = Options.new(output_schema: "not-a-schema")
+  end
 end

@@ -19,6 +19,7 @@ defmodule GrokCliSdk.Runtime.CLI do
     :resume,
     :sandbox,
     :streaming,
+    :structured_output,
     :tools,
     :worktrees
   ]

@@ -41,6 +41,13 @@ surface, and permission posture. Grok-specific settings flow through
 - `skip_worktree_setup`
 - `plugin_dirs`
 - `headers`
+- `output_schema`
+- `max_turns`
+- `tools`
+- `disallowed_tools`
+- `allow`
+- `deny`
+- exact continuation through `--resume`
 
 There is no ASM `:workspace` key. Common `:cwd` maps to Grok `--cwd`.
 

@@ -16,7 +16,7 @@ Behavior evidence for `grok_cli_sdk` and the Grok CLI (`grok`) on the
 | Assistant deltas | Partial output projects to `MessageEvent` with `delta?: true` |
 | Final snapshot | Core profile tags final snapshots to avoid duplicate accumulated text |
 | Tool events | Tool use and result project to typed SDK events |
-| Result event | Final status, stop reason, result text, usage, and duration project to `ResultEvent` |
+| Result event | Final status, stop reason, result text, usage, duration, and `structured_output` project to `ResultEvent` |
 | Error event | CLI/runtime errors project to `ErrorEvent` or `%GrokCliSdk.Error{}` |
 | Fixture coverage | `test/support/fixtures/simple_response.jsonl`, `tool_use_response.jsonl` |
 | Governed launch | `GrokCliSdk.GovernedLaunch` rejects caller command, cwd, env, api key, and execution surface overrides |
@@ -46,6 +46,11 @@ Behavior evidence for `grok_cli_sdk` and the Grok CLI (`grok`) on the
 | `--skip-worktree-setup` | SDK ArgBuilder tests |
 | `--plugin-dir <path>` | SDK ArgBuilder tests |
 | `--header <header>` | SDK ArgBuilder tests |
+| `--json-schema <schema>` | SDK ArgBuilder tests and `examples/structured_output.exs` |
+| `--max-turns <n>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
+| `--tools <ids>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
+| `--disallowed-tools <ids>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
+| `--allow <rule>` / `--deny <rule>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
 
 ## Live Evidence
 

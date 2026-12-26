@@ -46,6 +46,12 @@ options =
 | `:skip_worktree_setup` | Emits `--skip-worktree-setup`. |
 | `:plugin_dirs` | Repeated `--plugin-dir <path>`. |
 | `:headers` | Repeated `--header <header>`. |
+| `:output_schema` | JSON Schema map emitted as inline `--json-schema`. The conforming object is `ResultEvent.object`. Cursor-managed Grok login rejects this flag. |
+| `:max_turns` | Emits `--max-turns <n>`. |
+| `:tools` | Comma-joined `--tools` allowlist of built-in tool ids. |
+| `:disallowed_tools` | Comma-joined `--disallowed-tools` denylist. |
+| `:allow` | Repeated `--allow <rule>` permission allow rules. |
+| `:deny` | Repeated `--deny <rule>` permission deny rules. |
 
 ## Permission Mode vs Mode
 
