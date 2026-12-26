@@ -12,12 +12,12 @@ defmodule CursorCliSdk.ReleasePreparationTest do
     :inference
   ]
 
-  test "release metadata targets Cursor CLI SDK 0.4.1 on Elixir 1.19" do
+  test "release metadata targets Cursor CLI SDK 0.4.2 on Elixir 1.19" do
     project = Mix.Project.config()
 
-    assert project[:version] == "0.4.1"
+    assert project[:version] == "0.4.2"
     assert project[:elixir] == "~> 1.19"
-    assert project[:docs][:source_ref] == "v0.4.1"
+    assert project[:docs][:source_ref] == "v0.4.2"
     assert project[:homepage_url] == "https://hex.pm/packages/cursor_cli_sdk"
   end
 
@@ -26,18 +26,18 @@ defmodule CursorCliSdk.ReleasePreparationTest do
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
   end
 
-  test "package metadata is complete for the first Hex release" do
+  test "package metadata is complete for the final Hex release" do
     package = Mix.Project.config()[:package]
 
     assert package[:name] == "cursor_cli_sdk"
     assert package[:licenses] == ["MIT"]
     assert package[:maintainers] == ["nshkrdotcom"]
-    assert package[:links]["GitHub"] == "https://github.com/nshkrdotcom/cursor_cli_sdk"
+    assert package[:links]["GitHub"] == "https://github.com/nshkrdotcom/grok_cli_sdk"
     assert package[:links]["Hex"] == "https://hex.pm/packages/cursor_cli_sdk"
     assert package[:links]["HexDocs"] == "https://hexdocs.pm/cursor_cli_sdk"
 
     assert package[:links]["License"] ==
-             "https://github.com/nshkrdotcom/cursor_cli_sdk/blob/main/LICENSE"
+             "https://github.com/nshkrdotcom/grok_cli_sdk/blob/v0.4.2/LICENSE"
 
     for required <-
           ~w(lib assets guides examples mix.exs README.md LICENSE CHANGELOG.md) do
@@ -58,7 +58,7 @@ defmodule CursorCliSdk.ReleasePreparationTest do
     assert project[:docs][:logo] == "assets/cursor_cli_sdk.svg"
     assert header =~ ~s(src="assets/cursor_cli_sdk.svg")
     assert header =~ ~s(width="200")
-    assert header =~ ~s(href="https://github.com/nshkrdotcom/cursor_cli_sdk")
+    assert header =~ ~s(href="https://github.com/nshkrdotcom/grok_cli_sdk")
     assert header =~ ~s(href="LICENSE")
     assert length(Regex.scan(~r/img\.shields\.io/, header)) == 2
   end
