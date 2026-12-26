@@ -1,9 +1,8 @@
 # Authentication
 
-The SDK supports two authentication postures:
-
-- standalone: application code supplies env materialization explicitly
-- governed: a `CliSubprocessCore.GovernedAuthority` supplies command, cwd, env, and credential materialization
+Standalone applications can use a CLI login or provide an API key.
+For governed launches, `CliSubprocessCore.GovernedAuthority` supplies
+the command, working directory, environment and credentials.
 
 The library does not call `System.get_env/1` from `lib/**`. Environment lookup
 belongs at the application boundary.
@@ -13,17 +12,20 @@ belongs at the application boundary.
 ```elixir
 options =
   GrokCliSdk.Options.new!(
-    api_key: System.fetch_env!("XAI_API_KEY"),
-    permission_mode: :bypass
+    api_key: System.fetch_env!("XAI_API_KEY")
   )
 ```
 
 `api_key` becomes `XAI_API_KEY` in the child process environment. It is never
-placed in argv. The installed Grok CLI reads `XAI_API_KEY` first, then legacy
-`GROK_CODE_XAI_API_KEY`. Current public docs brand the platform SpaceXSI, and
-an earlier interim brand was SpaceXAI. The credential name stayed
-`XAI_API_KEY`. Keys still come from `console.x.ai` and still start with
-`xai-`. There is no `SPACEXSI_API_KEY`.
+placed on the command line. A nonempty `:api_key` overrides the same key
+in `:env`. Among environment variables, Grok Build 2.0.25 reads `XAI_API_KEY` first, then legacy
+`GROK_CODE_XAI_API_KEY`. The SpaceXAI and SpaceXSI branding changes did
+not change the variable to `SPACEXSI_API_KEY`. Use `XAI_API_KEY` with
+an `xai-` key from [the API console](https://console.x.ai).
+
+The CLI selects the active login. Supplying an environment variable
+does not guarantee that a saved login will be overridden. Check
+`grok whoami` and `grok models` when diagnosing authentication.
 
 You may also provide an explicit env map:
 
@@ -41,12 +43,23 @@ underlying command transport. Run `grok login` on the target host when needed.
 
 ## Governed
 
-Governed launch rejects caller-owned auth and placement fields:
+The application supplies the credential as `token` and the references
+that identify the authorized request. Replace the sample references and
+absolute paths with values from your deployment. Keep the token and the
+resulting launch environment out of logs.
 
 ```elixir
-authority =
-  CliSubprocessCore.GovernedAuthority.new!(
-    command: "grok",
+{:ok, authority} =
+  CliSubprocessCore.GovernedAuthority.new(
+    authority_ref: "authority://grok/example",
+    credential_lease_ref: "lease://grok/example",
+    connector_instance_ref: "connector-instance://grok/example",
+    connector_binding_ref: "connector-binding://grok/example",
+    provider_account_ref: "provider-account://grok/example",
+    native_auth_assertion_ref: "native-auth://grok/example",
+    target_ref: "target://grok/example",
+    operation_policy_ref: "operation-policy://grok/example",
+    command: "/opt/grok/bin/grok",
     cwd: "/workspace/app",
     env: %{"XAI_API_KEY" => token},
     clear_env?: true

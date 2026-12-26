@@ -1,7 +1,7 @@
 # ASM Integration
 
-`agent_session_manager` registers Grok as the fifth provider and can run it
-through two lanes.
+`agent_session_manager` supports Grok as one of five CLI providers.
+Choose the runtime with the `:lane` option.
 
 | Lane | Runtime |
 | --- | --- |
@@ -10,10 +10,13 @@ through two lanes.
 
 ## Dependency
 
-ASM activates the SDK lane when `grok_cli_sdk` is present:
+Include both dependencies to use the SDK lane.
 
 ```elixir
-{:grok_cli_sdk, "~> 0.5.0"}
+[
+  {:agent_session_manager, "~> 0.18.0"},
+  {:grok_cli_sdk, "~> 0.5.0"}
+]
 ```
 
 ## Start a Grok SDK Session
@@ -23,15 +26,19 @@ ASM activates the SDK lane when `grok_cli_sdk` is present:
   ASM.start_session(
     provider: :grok,
     lane: :sdk,
-    permission_mode: :bypass
+    model: "grok-4.7",
+    reasoning_effort: :low
   )
+
+# When the application has finished using the session
+ASM.stop_session(session)
 ```
 
 ## Grok Native Overrides
 
-ASM common options own provider, cwd, model, auth materialization, execution
-surface, and permission posture. Grok-specific settings flow through
-`ASM.Options.Grok` and the provider SDK extension boundary:
+ASM manages shared settings such as the provider, working directory,
+execution environment, permissions and `:output_schema`. The Grok
+schema supports the following provider options.
 
 - `mode`
 - `sandbox`
@@ -41,15 +48,19 @@ surface, and permission posture. Grok-specific settings flow through
 - `skip_worktree_setup`
 - `plugin_dirs`
 - `headers`
-- `output_schema`
 - `max_turns`
 - `tools`
 - `disallowed_tools`
 - `allow`
 - `deny`
 - `reasoning_effort`
-- `api_key` and `env`
-- exact continuation through `--resume`
+- `model` and `allow_unknown_model`
+
+For exact continuation, ASM passes the session ID to `--resume` on
+both lanes. The SDK adapter forwards `:api_key` and `:env` from the
+resolved runtime configuration. For a standalone ASM session, use
+`:env` for explicit environment values. In governed mode, the authority
+supplies credentials.
 
 Native `--json-schema` is blocked on Grok Build 2.0 unified login when that
 login uses Cursor-managed inference. ASM still forwards `:output_schema`.
@@ -57,6 +68,8 @@ login uses Cursor-managed inference. ASM still forwards `:output_schema`.
 There is no ASM `:workspace` key. Common `:cwd` maps to Grok `--cwd`.
 
 ## Examples
+
+Run these commands from the `agent_session_manager` repository.
 
 ```bash
 mix run --no-start examples/provider_grok_core_stream.exs -- --provider grok

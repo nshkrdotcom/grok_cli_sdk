@@ -32,14 +32,14 @@ options =
 
 | Field | CLI behavior |
 | --- | --- |
-| `:mode` | Operational mode. `:ask` becomes `--mode ask`; `:agent` omits the flag. |
+| `:mode` | Use `:ask` or `:plan` to set `--mode`. The default `:agent` omits the flag. |
 | `:permission_mode` | Provider permission posture. `:bypass` maps to `--always-approve`; `:plan` maps to `--permission-mode plan`. |
 | `:trust` | Compatibility option. The Grok argv builder does not emit `--trust`. |
 | `:output_format` | Defaults to `stream-json`. |
 | `:stream_partial_output` | Emits `--include-partial-messages` when true. |
 | `:resume` | Emits `--resume <session_id>`. |
-| `:continue` | Tracks latest-session continuation intent for runtimes that expose it. |
-| `:sandbox` | Emits `--sandbox <value>` for string or true values. |
+| `:continue` | Emits `--continue` to continue the latest session. |
+| `:sandbox` | A string sets `--sandbox <value>`. `true` sends `--sandbox enabled`. `false` and `nil` omit the flag. |
 | `:approve_mcps` | Emits `--approve-mcps`. |
 | `:worktree` | Emits `--worktree` or `--worktree <value>`. |
 | `:worktree_base` | Emits `--worktree-ref <ref>`. |
@@ -47,13 +47,13 @@ options =
 | `:plugin_dirs` | Repeated `--plugin-dir <path>`. |
 | `:headers` | Repeated `--header <header>`. |
 | `:output_schema` | JSON Schema map emitted as inline `--json-schema`. The conforming object is `ResultEvent.object`. Native `--json-schema` is blocked on Grok Build 2.0 unified login when that login uses Cursor-managed inference. |
-| `:max_turns` | Emits `--max-turns <n>`. |
+| `:max_turns` | Emits `--max-turns <n>` for a positive integer. |
 | `:tools` | Comma-joined `--tools` allowlist of built-in tool ids. |
 | `:disallowed_tools` | Comma-joined `--disallowed-tools` denylist. |
 | `:allow` | Repeated `--allow <rule>` permission allow rules. |
 | `:deny` | Repeated `--deny <rule>` permission deny rules. |
 
-## Permission Mode vs Mode
+## Operational mode and permissions
 
 `:ask` is an operational mode, not a permission mode:
 
@@ -61,7 +61,7 @@ options =
 GrokCliSdk.Options.new!(mode: :ask, permission_mode: :default)
 ```
 
-Bypass is a permission posture:
+Use bypass only when you intend to approve tool actions automatically.
 
 ```elixir
 GrokCliSdk.Options.new!(permission_mode: :bypass)

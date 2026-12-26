@@ -22,8 +22,8 @@ Live examples default to `grok-4.7` and `--reasoning-effort low`.
 to the first and last deltas and checks that the assembled text matches
 the final result. The answer appears once, even when the CLI sends a snapshot.
 `structured_output.exs` requests `--json-schema` and reads
-`ResultEvent.object`. Native `--json-schema` is blocked on this Grok Build
-2.0 unified login; the example then prints the block and exits 20 so
+`ResultEvent.object`. Grok Build 2.0.25 rejects `--json-schema` on unified logins
+using Cursor-managed inference. The example reports the block and exits 20 so
 `run_all.sh` skips it. `headless_tools.exs` exercises
 `--tools`, `--disallowed-tools`, `--allow`, `--deny`, and `--max-turns`.
 `session_resume_continue.exs` resumes a live session by id.
@@ -76,7 +76,7 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `worktree_options.exs` | worktree flags and temp git workspace setup |
 | `plugin_dirs_and_headers.exs` | plugin directory and header rendering |
 | `configuration_stagger.exs` | spawn stagger config and repeated live calls |
-| `governed_launch_demo.exs` | governed authority invocation and smuggling rejection |
+| `governed_launch_demo.exs` | governed launch and rejection of unauthorized overrides |
 | `error_handling.exs` | validation and command-resolution errors |
 | `command_module.exs` | `GrokCliSdk.Command.version/1` |
 | `options_schema.exs` | `GrokCliSdk.Options` schema success/failure |
@@ -84,5 +84,5 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `promotion_path/sdk_direct_grok.exs` | SDK-only promotion path, no ASM imports |
 
 Skip exit code `20` is used when native `--json-schema` is blocked on the
-current Grok Build 2.0 unified login. Other examples should pass when the
+Cursor-managed inference path in Grok Build 2.0.25. Other examples should pass when the
 local Grok CLI is available and authenticated.

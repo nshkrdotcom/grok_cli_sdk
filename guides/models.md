@@ -25,12 +25,23 @@ family entries in that listing were `grok-4.7`, `grok-4.6`, and `grok-4.5`.
 The same listing also included other hosted models, including `composer-2.5`.
 Live `grok models` output is the authority for the current catalog.
 
+## Reasoning effort
+
+```elixir
+GrokCliSdk.Options.new!(model: "grok-4.7", reasoning_effort: :low)
+```
+
+Grok 4.7 supports `low`, `medium`, `high`, and `xhigh`. The SDK accepts an
+atom or string and uses the Core catalog to validate the choice. A live
+model listing and the installed catalog can differ.
+
 ## Validate a Model
 
 ```elixir
 case GrokCliSdk.Models.validate_model("grok-4.7") do
   :ok -> :ok
   {:error, {:unknown_model, model}} -> raise "unknown model: #{model}"
+  {:error, error} -> {:error, error}
 end
 ```
 

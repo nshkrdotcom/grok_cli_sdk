@@ -9,6 +9,9 @@ case GrokCliSdk.run("Hello") do
 
   {:error, %GrokCliSdk.Error{kind: :auth_error} = error} ->
     raise error.message
+
+  {:error, %GrokCliSdk.Error{} = error} ->
+    {:error, error}
 end
 ```
 
@@ -27,7 +30,9 @@ end
 
 - `:auth_error`
 - `:cli_not_found`
-- `:config_invalid`
+- `:config_error` (CLI exit 52)
+- `:config_invalid` (invalid settings)
+- `:no_result` (no final text or assistant deltas)
 - `:input_error`
 - `:parse_error`
 - `:stream_start_failed`
@@ -36,7 +41,7 @@ end
 - `:transport_exit`
 - `:user_cancelled`
 
-## Structured Output Block
+## Structured output availability
 
 `GrokCliSdk.Error.structured_output_blocked?/1` is true when the CLI refuses
 native `--json-schema` on a Grok Build 2.0 unified login that uses

@@ -9,58 +9,267 @@
 
 # GrokCliSdk
 
-**0.5.0 runs the Grok CLI.** The default command is `grok`. On 2026-12-25,
-`grok models` reported default model `grok-4.7`. The same catalog listed
-`grok-4.6` and `grok-4.5`, plus other hosted models such as `composer-2.5`.
-Reasoning effort is passed as `--reasoning-effort`. For `grok-4.7` the CLI
-accepts `low`, `medium`, `high`, and `xhigh`. Bypass permission emits
-`--always-approve`.
+GrokCliSdk runs the [Grok CLI](https://github.com/xai-org/grok-build) from Elixir.
+Use `GrokCliSdk.run/2` for a single text response or `GrokCliSdk.execute/2`
+to stream typed events as Grok generates text, calls tools, and reports usage.
 
-The Hex package is `grok_cli_sdk`. The OTP app is `:grok_cli_sdk`. The
-Elixir modules are `GrokCliSdk.*`. The provider slot is `:grok`. This
-0.5.0 release is the first package under those names.
+**Version 0.5.0 is the first Hex release of `grok_cli_sdk`.** It continues
+the work of [`cursor_cli_sdk`](https://hex.pm/packages/cursor_cli_sdk).
+Version 0.4.1 was the last Cursor runtime release. The final 0.4.2 patch
+announces its retirement and leaves that runtime unchanged.
 
-The last runtime release of [`cursor_cli_sdk`](https://hex.pm/packages/cursor_cli_sdk)
-was 0.4.1. The planned final patch, 0.4.2, announces its retirement and keeps
-the Cursor runtime unchanged.
+If you’re migrating, update your dependency and OTP application to
+`:grok_cli_sdk`, use the `GrokCliSdk` namespace, and select `:grok` in
+Agent Session Manager (ASM). The SDK now runs `grok` in place of `agent`.
 
-Elixir SDK for the Grok CLI (`grok`) on the `:grok` provider slot. It runs
-Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
-into typed Elixir events, exposes synchronous and streaming APIs, and provides
-governed launch, MCP, model, session, and ASM integration helpers.
+[Quick start](#quick-start) · [Guides](#guides) · [Examples](examples/README.md) ·
+[Roadmap](#grok-roadmap) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+
+## Installation
+
+Use Elixir 1.19 or later. Add the SDK to your dependencies in `mix.exs`.
+
+```elixir
+def deps do
+  [
+    {:grok_cli_sdk, "~> 0.5.0"}
+  ]
+end
+```
+
+Run `mix deps.get`. Mix also installs
+[`cli_subprocess_core ~> 0.12.0`](https://hex.pm/packages/cli_subprocess_core),
+which manages the subprocess and parses the CLI’s newline-delimited JSON.
+
+Install Grok on the machine that will run your application. Put `grok` on
+`PATH` or pass its path as `:cli_command` for standalone runs. For an
+interactive login, run the following as the same OS user as the application.
+
+```bash
+grok login
+grok whoami
+grok models
+```
+
+For API keys and managed environments, see [Authentication](#authentication).
+
+## Quick start
+
+### Get a single response
+
+```elixir
+options = GrokCliSdk.Options.new!(model: "grok-4.7", reasoning_effort: "low")
+{:ok, text} = GrokCliSdk.run("Reply with exactly: OK", options)
+IO.puts(text)
+```
+
+`run/2` returns `{:ok, text}` on success or `{:error, %GrokCliSdk.Error{}}`
+on failure. See [Error handling](guides/error-handling.md) for recovery options.
+
+### Stream a response
+
+`execute/2` starts Grok when you enumerate the stream. Print only assistant
+deltas so the final snapshot does not repeat text you’ve already displayed.
+
+```elixir
+options =
+  GrokCliSdk.Options.new!(
+    model: "grok-4.7",
+    reasoning_effort: "low"
+  )
+
+GrokCliSdk.execute(
+  "Write 12 numbered facts about rivers, about 15 words each. One per line. Do not use tools.",
+  options
+)
+|> Enum.each(fn
+  %GrokCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
+    IO.write(text)
+
+  %GrokCliSdk.Types.ErrorEvent{message: message} ->
+    IO.puts(:stderr, message)
+
+  _event ->
+    :ok
+end)
+```
+
+Run the live version with `mix run examples/simple_stream.exs`.
+
+The example reports the number of deltas, their arrival times, and whether
+the assembled text matches the final result. Short answers such as counting
+from 1 to 3 may arrive in a single burst.
+
+## Models and reasoning effort
+
+The `grok models` listing on December 25, 2026 marked `grok-4.7` as the
+default. It also included `grok-4.6`, `grok-4.5`, and hosted models such as
+`composer-2.5`. Check `GrokCliSdk.Models.list/0` for the models available
+to your account. For Grok 4.7, `:reasoning_effort` accepts `low`, `medium`,
+`high`, and `xhigh` and maps to `--reasoning-effort`.
+
+## Workspaces and permissions
+
+```elixir
+options =
+  GrokCliSdk.Options.new!(
+    cwd: "/workspace/app",
+    model: "grok-4.7",
+    permission_mode: :plan
+  )
+```
+
+`cwd` is the working directory for both the child process and Grok’s `--cwd` flag.
+
+Use `permission_mode: :plan` to request a plan. In trusted automation,
+`permission_mode: :bypass` passes `--always-approve`, which allows Grok to
+proceed without asking for tool approval. The default is `:default`.
+See [Options](guides/options.md) for tool restrictions and turn limits.
+
+## Sessions
+
+List saved sessions, then resume one by ID. Use
+`GrokCliSdk.Session.continue_latest/2` to continue the most recent session.
+
+```elixir
+case GrokCliSdk.Session.list_sessions() do
+  {:ok, [session | _]} ->
+    GrokCliSdk.Session.resume_session(
+      session.id,
+      GrokCliSdk.Options.new!([]),
+      "Continue with a one-sentence summary."
+    )
+    |> Enum.to_list()
+
+  {:ok, []} ->
+    []
+
+  {:error, error} ->
+    {:error, error}
+end
+```
+
+## Authentication
+
+If you’ve authenticated with `grok login`, you can omit `:api_key` and `:env`.
+For standalone applications using an API key, read it in the application
+and pass it to the SDK.
+
+```elixir
+options =
+  GrokCliSdk.Options.new!(
+    api_key: System.fetch_env!("XAI_API_KEY")
+  )
+```
+
+The SDK passes `XAI_API_KEY` in the child’s environment and keeps it out of
+the command line. You can also pass an `:env` map. Grok Build 2.0.25 accepts
+the legacy `GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset. The credential
+name remains `XAI_API_KEY` across changes to the platform’s branding.
+
+In governed mode, `CliSubprocessCore.GovernedAuthority` supplies the launch
+settings. The SDK rejects caller overrides for `:api_key`, `:cwd`, `:env`,
+`:cli_command`, and `:execution_surface`.
+
+See [Authentication](guides/authentication.md) and
+[Governed Launch](guides/governed-launch.md).
+
+## CLI features
+
+- Inspect the CLI version, authenticated account (`whoami`), models and sessions
+  with [command helpers](guides/authentication.md).
+- List, enable, disable and authenticate [MCP servers](guides/mcp.md), or list their tools.
+- Configure [timeouts, stderr buffering and batch launch spacing](guides/configuration.md).
+- Use the same [Grok provider profile](guides/architecture.md) for standalone
+  requests and [ASM sessions](guides/asm-integration.md).
+
+## Event types
+
+| Struct | Meaning |
+| --- | --- |
+| `GrokCliSdk.Types.InitEvent` | Grok `system/init` metadata such as session, model, and cwd |
+| `GrokCliSdk.Types.MessageEvent` | User or assistant message content; assistant deltas set `delta?: true` |
+| `GrokCliSdk.Types.ThinkingEvent` | Grok thinking/progress text when emitted |
+| `GrokCliSdk.Types.ToolUseEvent` | Tool call name, call id, and input |
+| `GrokCliSdk.Types.ToolResultEvent` | Tool call result payload |
+| `GrokCliSdk.Types.ResultEvent` | Final status, stop reason, text, structured object, usage, and timing |
+| `GrokCliSdk.Types.ErrorEvent` | Stream or CLI error projected into a typed event |
+
+## Headless invocation
+
+The SDK requests a stream of JSON events with the following command.
+
+```bash
+grok -p --output-format stream-json --include-partial-messages [options] "prompt text"
+```
+
+Grok takes the prompt as a positional argument. If it begins with a dash,
+the SDK inserts `--` before it to prevent option parsing.
+
+## ASM integration
+
+`agent_session_manager` supports two ways to run Grok.
+
+- `:core` uses `CliSubprocessCore.ProviderProfiles.Grok`
+- `:sdk` uses `GrokCliSdk.Runtime.CLI` when `grok_cli_sdk` is present
+
+See [ASM Integration](guides/asm-integration.md).
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| `grok` not found | Install the Grok CLI or pass `cli_command:` |
+| Auth failure / exit 41 | Check `grok whoami` or the child process’s `XAI_API_KEY` |
+| `--json-schema` refused | Grok Build 2.0.25 rejects schema constraints on Cursor-managed inference |
+| Immediate exit in many concurrent runs | Reduce concurrency or use `spawn_stagger_ms` to space out launches in your application |
+| Stream timeout | Increase `timeout_ms` on `GrokCliSdk.Options` |
+| No assistant text from `run/2` | Inspect streaming events with `execute/2` and stderr diagnostics |
+
+## Examples
+
+From a checkout of this repository, run the complete example suite. Live examples use your Grok account.
+
+```bash
+bash examples/run_all.sh
+```
+
+The [examples guide](examples/README.md) covers each standalone example.
+For ASM, see the [provider examples](https://github.com/nshkrdotcom/agent_session_manager/tree/main/examples).
 
 ## Grok roadmap
 
-**Supported in 0.5.0 with [Grok Build](https://github.com/xai-org/grok-build) 2.0.25**
+### Available in 0.5.0 with [Grok Build](https://github.com/xai-org/grok-build) 2.0.25
 
-- Headless `stream-json`, `grok-4.7`, `--reasoning-effort`, streaming deltas
-- `--json-schema` structured output, lifted onto `ResultEvent.object`
+- Headless `stream-json` with incremental text, `grok-4.7`, and `--reasoning-effort`
+- `--json-schema` structured output exposed as `ResultEvent.object`
 - Headless `--tools`, `--disallowed-tools`, `--allow`, `--deny`, `--max-turns`
-- Session resume/continue in the SDK, and ASM exact continuation for `:grok`
+- Resume by ID or continue the latest SDK session. ASM supports exact continuation for `:grok`.
 
 Grok Build 2.0.25 rejects `--json-schema` on unified logins using
 Cursor-managed inference. Streaming, tools and resume still work. The
 structured output example reports this limitation with exit code 20,
 which the example runner counts as a skip.
 
-**Deferred ACP support**
+### Deferred — Agent Client Protocol (ACP)
 
 `grok agent stdio` uses a long-lived JSON-RPC session. Shared transport,
 session lifecycle and permission handling belong in Core or a shared
 protocol library. This SDK would adapt Grok-specific events and options.
 
-**Later CLI / SDK work**
+### Planned CLI coverage
 
 - `--prompt-file` and `--prompt-json`
 - Optional `streaming-json` decoder beside the current `stream-json` parser
 - MCP `add` / `remove` / `doctor`; sessions `search` / `delete`
 - `--disable-web-search`, `--no-subagents`, `--agent`, `--agents`
 
-**Out of scope**
+### Outside the SDK’s scope
 
-- xAI Python/TypeScript model-API SDKs, cloud agents, and the Grok TUI
+This project wraps the local CLI. The xAI Python and TypeScript model API SDKs,
+cloud agents, and the Grok terminal UI are separate integrations.
 
-## Documentation Menu
+## Guides
 
 - [Getting Started](guides/getting-started.md)
 - [Options](guides/options.md)
@@ -77,182 +286,9 @@ protocol library. This SDK would adapt Grok-specific events and options.
 - [MCP](guides/mcp.md)
 - [Testing](guides/testing.md)
 - [Examples](examples/README.md)
-- [GROK ROADMAP](#grok-roadmap)
+- [Grok roadmap](#grok-roadmap)
 - [Changelog](CHANGELOG.md)
 - [License](LICENSE)
-
-## Features
-
-- Lazy streaming with `GrokCliSdk.execute/2`
-- One-shot text responses with `GrokCliSdk.run/2`
-- Typed event projection for init, assistant message, thinking, tool use, tool result, result, and error events
-- Shared Grok parser and invocation contract from `CliSubprocessCore.ProviderProfiles.Grok`
-- Governed launch validation that rejects caller command, cwd, env, API key, and execution-surface smuggling
-- Grok command helpers for version, models, whoami, sessions, and MCP commands
-- Session resume and continue helpers
-- Runtime configuration for timeouts, stderr buffering, and headless spawn staggering
-- ASM SDK lane support through `agent_session_manager`
-
-## Installation
-
-GrokCliSdk 0.5.0 requires Elixir 1.19 or later.
-
-```elixir
-def deps do
-  [
-    {:grok_cli_sdk, "~> 0.5.0"}
-  ]
-end
-```
-
-The `grok` binary must be available on `PATH`, or pass `cli_command:` in
-standalone options. Authenticate with `grok login` or materialize
-`XAI_API_KEY` through `GrokCliSdk.Options.api_key`, `Options.env`, or a
-governed launch authority. The installed CLI also accepts legacy
-`GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset. Current public docs
-brand the platform SpaceXSI; the API credential name stayed `XAI_API_KEY`.
-
-The package depends on `cli_subprocess_core ~> 0.12.0`. That lower package must
-be available before a Hex-only installation can resolve.
-
-## Authentication
-
-Standalone callers provide credentials explicitly:
-
-```elixir
-options =
-  GrokCliSdk.Options.new!(
-    api_key: System.fetch_env!("XAI_API_KEY"),
-    permission_mode: :bypass
-  )
-```
-
-The library never reads `System.get_env/1` from `lib/**`. Application code owns
-environment lookup. In governed mode, credentials come from
-`CliSubprocessCore.GovernedAuthority`; caller-supplied `api_key`, `cwd`, `env`,
-`cli_command`, and `execution_surface` are rejected.
-
-See [Authentication](guides/authentication.md) and
-[Governed Launch](guides/governed-launch.md).
-
-## Quick Start
-
-Streaming:
-
-```elixir
-options =
-  GrokCliSdk.Options.new!(
-    model: "grok-4.7",
-    reasoning_effort: "low",
-    permission_mode: :bypass
-  )
-
-GrokCliSdk.execute(
-  "Count from 1 to 3. Reply with only those three numbers, one per line.",
-  options
-)
-|> Enum.each(fn
-  %GrokCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
-    IO.write(text)
-
-  _event ->
-    :ok
-end)
-```
-
-Run the live version with `mix run examples/simple_stream.exs`.
-
-Synchronous:
-
-```elixir
-{:ok, text} =
-  GrokCliSdk.run(
-    "Reply with exactly: OK",
-    GrokCliSdk.Options.new!(permission_mode: :bypass)
-  )
-```
-
-Workspace placement:
-
-```elixir
-options =
-  GrokCliSdk.Options.new!(
-    cwd: "/workspace/app",
-    model: "grok-4.7",
-    permission_mode: :plan
-  )
-```
-
-`cwd` is the only workspace field. It becomes the process cwd and Grok's
-`--cwd <cwd>` argv pair.
-
-Sessions:
-
-```elixir
-{:ok, sessions} = GrokCliSdk.Session.list_sessions()
-
-events =
-  GrokCliSdk.Session.resume_session(
-    hd(sessions).id,
-    GrokCliSdk.Options.new!(permission_mode: :bypass),
-    "Continue with a one-sentence summary."
-  )
-
-Enum.to_list(events)
-```
-
-## Examples
-
-Run the SDK-owned example suite with:
-
-```bash
-bash examples/run_all.sh
-```
-
-See [Examples](examples/README.md) for the full inventory. These are direct SDK
-examples; ASM provider examples live in `agent_session_manager/examples`.
-
-## Event Types
-
-| Struct | Meaning |
-| --- | --- |
-| `GrokCliSdk.Types.InitEvent` | Grok `system/init` metadata such as session, model, and cwd |
-| `GrokCliSdk.Types.MessageEvent` | User or assistant message content; assistant deltas set `delta?: true` |
-| `GrokCliSdk.Types.ThinkingEvent` | Grok thinking/progress text when emitted |
-| `GrokCliSdk.Types.ToolUseEvent` | Tool call name, call id, and input |
-| `GrokCliSdk.Types.ToolResultEvent` | Tool call result payload |
-| `GrokCliSdk.Types.ResultEvent` | Final status, stop reason, result text, usage, and timing |
-| `GrokCliSdk.Types.ErrorEvent` | Stream or CLI error projected into a typed event |
-
-## Headless Invocation Contract
-
-The canonical streaming command shape is:
-
-```bash
-grok -p --output-format stream-json --include-partial-messages [options] "prompt text"
-```
-
-The prompt is positional. There is no `--prompt` flag in this SDK contract.
-
-## ASM Integration
-
-`agent_session_manager` can run Grok through either lane:
-
-- `:core` lane: `CliSubprocessCore.ProviderProfiles.Grok`
-- `:sdk` lane: `GrokCliSdk.Runtime.CLI` when `grok_cli_sdk` is present
-
-See [ASM Integration](guides/asm-integration.md).
-
-## Troubleshooting
-
-| Symptom | Check |
-| --- | --- |
-| `grok` not found | Install the Grok CLI or pass `cli_command:` |
-| Auth failure / exit 41 | Confirm `grok login` or materialized `XAI_API_KEY` |
-| `--json-schema` refused | Native structured output is blocked on this Grok Build 2.0 unified login |
-| Immediate exit in many concurrent runs | Lower app concurrency or increase `spawn_stagger_ms` |
-| Stream timeout | Increase `timeout_ms` on `GrokCliSdk.Options` |
-| No assistant text from `run/2` | Inspect streaming events with `execute/2` and stderr diagnostics |
 
 ## Links
 

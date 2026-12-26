@@ -6,12 +6,11 @@
 options =
   GrokCliSdk.Options.new!(
     model: "grok-4.7",
-    reasoning_effort: "low",
-    permission_mode: :bypass
+    reasoning_effort: "low"
   )
 
 GrokCliSdk.execute(
-  "Count from 1 to 3. Reply with only those three numbers, one per line.",
+  "Write 12 numbered facts about rivers, about 15 words each. One per line. Do not use tools.",
   options
 )
 |> Enum.each(fn
@@ -27,7 +26,7 @@ Run `mix run examples/simple_stream.exs` or
 `bash examples/run_all.sh simple_stream`. The example writes text as it arrives,
 then reports `delta_count`, `first_delta_ms`, `last_delta_ms` and `delta_span_ms`.
 It checks that the joined deltas match the completed result without replaying
-the answer. These times measure delivery to the SDK. A short reply can arrive
+the answer. These times measure delivery to the SDK. A short reply such as `1 2 3` can arrive
 in a single burst, and the terminal controls how often it redraws.
 
 ## Event Projection

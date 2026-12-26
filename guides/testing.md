@@ -14,17 +14,14 @@ mix dialyzer
 mix docs --warnings-as-errors
 ```
 
-The `mix ci` alias wraps the non-live checks.
+The `mix ci` alias runs the checks through Dialyzer. Run the docs check separately.
 
 ## Live Tests
 
-Live tests require the real `grok` binary and credentials:
-
-```bash
-mix test.live
-```
-
-With provider credentials configured, run:
+Run the following from the repository root with an authenticated Grok CLI.
+Live requests use your account. The structured output example exits with
+code 20 when the CLI rejects native schemas on Cursor-managed inference.
+The example runner reports that case as a skip.
 
 ```bash
 mix test.live
@@ -49,7 +46,7 @@ streams.
 
 ## Audits
 
-Required audits for this SDK:
+The SDK follows these input and configuration rules.
 
 - no dynamic atom creation from CLI or JSON input
 - no `System.get_env/1` in `lib/**`

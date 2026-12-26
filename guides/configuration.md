@@ -23,6 +23,13 @@ config :grok_cli_sdk,
   spawn_stagger_ms: 150
 ```
 
+The configuration functions read the application environment. The
+`Options` struct captures its timeout and stderr defaults when compiled.
+An active stream uses `options.timeout_ms` for each receive, even if
+`stream_timeout_ms` differs. To set a timeout for a particular request,
+pass `GrokCliSdk.Options.new!(timeout_ms: 600_000)`. Helper commands
+accept a separate `:timeout` option.
+
 ## Inspect
 
 ```elixir
@@ -32,7 +39,7 @@ GrokCliSdk.Configuration.all()
 ## Concurrency
 
 Grok's headless process can reject or exit quickly when many invocations are
-spawned at once. Use `max_inflight_headless` in owner tooling and stagger start
+spawned at once. Use `max_inflight_headless` in your application and stagger start
 times by `spawn_stagger_ms` when dispatching batches.
 
 The SDK exposes these values but does not impose a global queue. Higher-level

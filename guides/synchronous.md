@@ -6,7 +6,7 @@
 {:ok, text} =
   GrokCliSdk.run(
     "Reply with exactly: OK",
-    GrokCliSdk.Options.new!(permission_mode: :bypass)
+    GrokCliSdk.Options.new!(model: "grok-4.7", reasoning_effort: :low)
   )
 ```
 
@@ -17,7 +17,8 @@ not needed.
 
 `run/2` prefers the final `ResultEvent.result` when Grok emits one. If the
 stream has assistant deltas but no final result text, it accumulates assistant
-deltas. Fatal error events return `{:error, %GrokCliSdk.Error{}}`.
+deltas. Fatal error events return `{:error, %GrokCliSdk.Error{}}`. With
+no text or error event, the error kind is `:no_result`.
 
 ## When to Prefer Streaming
 

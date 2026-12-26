@@ -9,8 +9,7 @@ the CLI to be installed and authenticated before live commands run.
 - Grok CLI available as `grok` on `PATH`, or an explicit `cli_command`
 - Grok authentication through `grok login` or a caller-provided `XAI_API_KEY`.
   The CLI also accepts legacy `GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is
-  unset. Current public docs brand the platform SpaceXSI; the credential
-  name stayed `XAI_API_KEY`.
+  unset. See [Authentication](authentication.md) for details.
 - Optional model and effort selection. The 2026-12-25 default model is
   `grok-4.7`. Pass `model:` and `reasoning_effort:` when a run must pin those
   values.
@@ -25,18 +24,20 @@ def deps do
 end
 ```
 
+Run `mix deps.get`, then check your CLI login with `grok whoami`. For an
+interactive sign-in, use `grok login`.
+
 ## Stream Events
 
 ```elixir
 options =
   GrokCliSdk.Options.new!(
     model: "grok-4.7",
-    reasoning_effort: "low",
-    permission_mode: :bypass
+    reasoning_effort: "low"
   )
 
 GrokCliSdk.execute(
-  "Count from 1 to 3. Reply with only those three numbers, one per line.",
+  "Write 12 numbered facts about rivers, about 15 words each. One per line. Do not use tools.",
   options
 )
 |> Enum.each(fn
@@ -57,7 +58,7 @@ is enumerated and is closed when the stream finishes.
 {:ok, text} =
   GrokCliSdk.run(
     "Reply with exactly: OK",
-    GrokCliSdk.Options.new!(permission_mode: :bypass)
+    GrokCliSdk.Options.new!(model: "grok-4.7", reasoning_effort: :low)
   )
 ```
 
@@ -92,9 +93,9 @@ bash examples/run_all.sh
 ```
 
 Live examples default to `grok-4.7` and `--reasoning-effort low`.
-`examples/structured_output.exs` still emits `--json-schema`. On this Grok
-Build 2.0 unified login that flag is blocked, so the example exits 20 and
-`run_all.sh` skips it.
+`examples/structured_output.exs` still emits `--json-schema`. When Grok Build 2.0.25
+rejects the flag on Cursor-managed inference, the example exits with
+code 20 and `run_all.sh` marks it as skipped.
 
 The HexDocs Examples page is sourced from
 [examples/README.md](../examples/README.md).

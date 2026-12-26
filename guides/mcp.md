@@ -19,9 +19,13 @@ GrokCliSdk.run(
 )
 ```
 
-`approve_mcps` is a Grok-slot option. In ASM it belongs in the Grok
-provider options or native override boundary, not in common provider-agnostic
-options. The installed Grok CLI still accepts `--approve-mcps`.
+Grok Build 2.0.25 accepts `--approve-mcps`. Use this option only with
+trusted servers. The example also enables automatic approval for tools.
+In ASM, set `:approve_mcps` in the Grok provider options.
+
+Use `GrokCliSdk.MCP.login/1` to authenticate a server or
+`GrokCliSdk.MCP.disable/1` to disable one. The helpers return CLI output
+as text.
 
 ## Command Options
 
