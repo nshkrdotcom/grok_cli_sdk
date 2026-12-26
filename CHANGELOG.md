@@ -1,6 +1,6 @@
 # Changelog
 
-[0.4.0]: https://github.com/nshkrdotcom/cursor_cli_sdk/compare/v0.3.0...v0.4.0
+[0.4.0]: https://github.com/nshkrdotcom/grok_cli_sdk/compare/v0.3.0...v0.4.0
 
 All notable changes to this project will be documented in this file.
 
@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Rename the Hex package to `grok_cli_sdk`, the OTP app to
+  `:grok_cli_sdk`, the Elixir modules to `GrokCliSdk.*`, and the GitHub
+  repository to `nshkrdotcom/grok_cli_sdk`. The provider slot is `:grok`.
 - Retarget the SDK to the Grok CLI. Default command is `grok`, bypass
   permission emits `--always-approve`, and argv uses native Grok flags.
 - Parse `grok models` output, map `status` to `grok whoami`, and map session
@@ -67,19 +70,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Cursor Agent CLI option validation and provider-native argv rendering for
+- Grok Agent CLI option validation and provider-native argv rendering for
   model, workspace, mode, permissions, sandbox, MCP approval, worktrees,
   plugins, headers, resume, and continuation.
-- Lazy streaming and synchronous prompt APIs backed by the shared Cursor
+- Lazy streaming and synchronous prompt APIs backed by the shared Grok
   profile and `CliSubprocessCore` command/session facades.
 - Typed init, assistant, thinking, tool-use, tool-result, result, and error
   event projection with fixture coverage for partial output and tool calls.
 - Governed authority launch support that fails closed on caller command, cwd,
   environment, API key, model environment, and execution-surface smuggling.
-- Cursor command, MCP, model-list, and session helpers, including pure parsers
+- Grok command, MCP, model-list, and session helpers, including pure parsers
   for model and session output.
 - SDK-direct examples, offline fixtures, a live opt-in gate, and a provider
-  behavior manifest covering the documented Cursor CLI contract.
+  behavior manifest covering the documented Grok CLI contract.
 - Full README onboarding and HexDocs guides for options, authentication,
   configuration, streaming, synchronous runs, sessions, errors, architecture,
   governed launch, MCP, testing, and ASM integration.
@@ -98,6 +101,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - API keys are placed only in the child environment, never on argv, and
   governed launch rejects unmanaged credential or placement overrides.
 
-[0.3.0]: https://github.com/nshkrdotcom/cursor_cli_sdk/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/nshkrdotcom/cursor_cli_sdk/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/nshkrdotcom/cursor_cli_sdk/releases/tag/v0.1.0
+[0.3.0]: https://github.com/nshkrdotcom/grok_cli_sdk/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/nshkrdotcom/grok_cli_sdk/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/nshkrdotcom/grok_cli_sdk/releases/tag/v0.1.0

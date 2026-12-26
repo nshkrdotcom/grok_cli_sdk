@@ -1,10 +1,10 @@
 # Models
 
-`CursorCliSdk.Models` wraps `grok models` and parses the output into model
+`GrokCliSdk.Models` wraps `grok models` and parses the output into model
 entries.
 
 ```elixir
-{:ok, models} = CursorCliSdk.Models.list()
+{:ok, models} = GrokCliSdk.Models.list()
 
 Enum.map(models, fn model ->
   {model.id, model.label, model.default?}
@@ -14,7 +14,7 @@ end)
 ## Default Model
 
 ```elixir
-{:ok, maybe_default} = CursorCliSdk.Models.default_model()
+{:ok, maybe_default} = GrokCliSdk.Models.default_model()
 ```
 
 The function returns `{:ok, nil}` when Grok does not mark a default model in
@@ -28,7 +28,7 @@ Live `grok models` output is the authority for the current catalog.
 ## Validate a Model
 
 ```elixir
-case CursorCliSdk.Models.validate_model("grok-4.7") do
+case GrokCliSdk.Models.validate_model("grok-4.7") do
   :ok -> :ok
   {:error, {:unknown_model, model}} -> raise "unknown model: #{model}"
 end
@@ -42,7 +42,7 @@ hot paths that need to avoid a subprocess call.
 `parse/1` is pure and covered by fixture tests:
 
 ```elixir
-CursorCliSdk.Models.parse("""
+GrokCliSdk.Models.parse("""
 Default model: grok-4.7
 
 Available models:

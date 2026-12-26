@@ -1,11 +1,11 @@
-defmodule CursorCliSdk.MixProject do
+defmodule GrokCliSdk.MixProject do
   use Mix.Project
 
-  @app :cursor_cli_sdk
+  @app :grok_cli_sdk
   @version "0.5.0"
-  @source_url "https://github.com/nshkrdotcom/cursor_cli_sdk"
-  @homepage_url "https://hex.pm/packages/cursor_cli_sdk"
-  @docs_url "https://hexdocs.pm/cursor_cli_sdk"
+  @source_url "https://github.com/nshkrdotcom/grok_cli_sdk"
+  @homepage_url "https://hex.pm/packages/grok_cli_sdk"
+  @docs_url "https://hexdocs.pm/grok_cli_sdk"
 
   def project do
     [
@@ -20,7 +20,7 @@ defmodule CursorCliSdk.MixProject do
       package: package(),
       docs: docs(),
       dialyzer: dialyzer(),
-      name: "CursorCliSdk",
+      name: "GrokCliSdk",
       source_url: @source_url,
       homepage_url: @homepage_url
     ]
@@ -29,7 +29,7 @@ defmodule CursorCliSdk.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {CursorCliSdk.Application, []}
+      mod: {GrokCliSdk.Application, []}
     ]
   end
 
@@ -84,7 +84,7 @@ defmodule CursorCliSdk.MixProject do
 
   defp package do
     [
-      name: "cursor_cli_sdk",
+      name: "grok_cli_sdk",
       description: description(),
       licenses: ["MIT"],
       links: %{
@@ -112,12 +112,12 @@ defmodule CursorCliSdk.MixProject do
   defp docs do
     [
       main: "readme",
-      name: "CursorCliSdk",
+      name: "GrokCliSdk",
       source_ref: "v#{@version}",
       source_url: @source_url,
       homepage_url: @docs_url,
       assets: %{"assets" => "assets"},
-      logo: "assets/cursor_cli_sdk.svg",
+      logo: "assets/grok_cli_sdk.svg",
       extras: [
         "README.md": [title: "Overview"],
         "guides/getting-started.md": [title: "Getting Started"],
@@ -170,41 +170,41 @@ defmodule CursorCliSdk.MixProject do
       ],
       groups_for_modules: [
         "Public API": [
-          CursorCliSdk
+          GrokCliSdk
         ],
         Configuration: [
-          CursorCliSdk.Options,
-          CursorCliSdk.Configuration,
-          CursorCliSdk.CLI,
-          CursorCliSdk.ArgBuilder,
-          CursorCliSdk.Models
+          GrokCliSdk.Options,
+          GrokCliSdk.Configuration,
+          GrokCliSdk.CLI,
+          GrokCliSdk.ArgBuilder,
+          GrokCliSdk.Models
         ],
         "Commands & Sessions": [
-          CursorCliSdk.Command,
-          CursorCliSdk.Session,
-          CursorCliSdk.MCP
+          GrokCliSdk.Command,
+          GrokCliSdk.Session,
+          GrokCliSdk.MCP
         ],
         "Governed & Runtime": [
-          CursorCliSdk.GovernedLaunch,
-          CursorCliSdk.Stream,
-          CursorCliSdk.Runtime.CLI
+          GrokCliSdk.GovernedLaunch,
+          GrokCliSdk.Stream,
+          GrokCliSdk.Runtime.CLI
         ],
         Types: [
-          CursorCliSdk.Types,
-          CursorCliSdk.Types.InitEvent,
-          CursorCliSdk.Types.MessageEvent,
-          CursorCliSdk.Types.ThinkingEvent,
-          CursorCliSdk.Types.ToolUseEvent,
-          CursorCliSdk.Types.ToolResultEvent,
-          CursorCliSdk.Types.ResultEvent,
-          CursorCliSdk.Types.ErrorEvent,
-          CursorCliSdk.Types.Stats
+          GrokCliSdk.Types,
+          GrokCliSdk.Types.InitEvent,
+          GrokCliSdk.Types.MessageEvent,
+          GrokCliSdk.Types.ThinkingEvent,
+          GrokCliSdk.Types.ToolUseEvent,
+          GrokCliSdk.Types.ToolResultEvent,
+          GrokCliSdk.Types.ResultEvent,
+          GrokCliSdk.Types.ErrorEvent,
+          GrokCliSdk.Types.Stats
         ],
-        Errors: [CursorCliSdk.Error],
+        Errors: [GrokCliSdk.Error],
         Internals: [
-          CursorCliSdk.Schema,
-          CursorCliSdk.Schema.Options,
-          CursorCliSdk.Application
+          GrokCliSdk.Schema,
+          GrokCliSdk.Schema.Options,
+          GrokCliSdk.Application
         ]
       ]
     ]

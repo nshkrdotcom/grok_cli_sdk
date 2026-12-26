@@ -1,8 +1,8 @@
-alias CursorCliSdk.{CLI, Options}
+alias GrokCliSdk.{CLI, Options}
 
 options = Options.new!(api_key: "xai-secret", env: %{"GROK_EXTRA" => "1"})
 env = CLI.build_env(options)
-args = CursorCliSdk.ArgBuilder.build_args(options, "Env render")
+args = GrokCliSdk.ArgBuilder.build_args(options, "Env render")
 
 IO.puts("api_key_env_present=#{Map.get(env, "XAI_API_KEY") == "xai-secret"}")
 IO.puts("extra_env_present=#{Map.get(env, "GROK_EXTRA") == "1"}")

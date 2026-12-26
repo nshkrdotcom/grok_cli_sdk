@@ -1,11 +1,11 @@
 # Options
 
-`CursorCliSdk.Options` is the typed input for streaming and synchronous Grok
+`GrokCliSdk.Options` is the typed input for streaming and synchronous Grok
 invocations.
 
 ```elixir
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     cwd: "/workspace/app",
     model: "grok-4.7",
     reasoning_effort: :low,
@@ -52,13 +52,13 @@ options =
 `:ask` is an operational mode, not a permission mode:
 
 ```elixir
-CursorCliSdk.Options.new!(mode: :ask, permission_mode: :default)
+GrokCliSdk.Options.new!(mode: :ask, permission_mode: :default)
 ```
 
 Bypass is a permission posture:
 
 ```elixir
-CursorCliSdk.Options.new!(permission_mode: :bypass)
+GrokCliSdk.Options.new!(permission_mode: :bypass)
 ```
 
 ## Governed Fields

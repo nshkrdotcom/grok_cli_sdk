@@ -1,4 +1,4 @@
-defmodule CursorCliSdk.Examples.Helper do
+defmodule GrokCliSdk.Examples.Helper do
   @moduledoc false
 
   @default_prompt "Reply with exactly: GROK_SDK_EXAMPLE_OK"
@@ -32,7 +32,7 @@ defmodule CursorCliSdk.Examples.Helper do
     |> put_if(:model, config.model)
     |> put_if(:reasoning_effort, config.reasoning_effort)
     |> put_if(:execution_surface, execution_surface(config))
-    |> CursorCliSdk.Options.new!()
+    |> GrokCliSdk.Options.new!()
   end
 
   def command_opts(config, attrs \\ []) do
@@ -57,7 +57,7 @@ defmodule CursorCliSdk.Examples.Helper do
 
   def result_text(events) do
     Enum.find_value(events, fn
-      %CursorCliSdk.Types.ResultEvent{result: text} when is_binary(text) -> text
+      %GrokCliSdk.Types.ResultEvent{result: text} when is_binary(text) -> text
       _event -> nil
     end)
   end
@@ -74,7 +74,7 @@ defmodule CursorCliSdk.Examples.Helper do
 
   def render_args(config, attrs \\ [], prompt \\ "Inspect options") do
     {:ok, rendered} =
-      CursorCliSdk.Runtime.CLI.render_for_test(
+      GrokCliSdk.Runtime.CLI.render_for_test(
         prompt: prompt,
         options: options(config, attrs)
       )

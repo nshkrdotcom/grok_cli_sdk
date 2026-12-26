@@ -1,11 +1,11 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
-alias CursorCliSdk.Examples.Helper
+alias GrokCliSdk.Examples.Helper
 
 config = Helper.parse!()
 Helper.print_header("configuration_stagger", config)
 
-IO.puts("spawn_stagger_ms=#{CursorCliSdk.Configuration.spawn_stagger_ms()}")
+IO.puts("spawn_stagger_ms=#{GrokCliSdk.Configuration.spawn_stagger_ms()}")
 
 prompts = [
   {"first", "Reply with exactly: GROK_STAGGER_ONE_OK"},
@@ -15,7 +15,7 @@ prompts = [
 prompts
 |> Task.async_stream(
   fn {label, prompt} ->
-    {label, CursorCliSdk.run(prompt, Helper.options(config))}
+    {label, GrokCliSdk.run(prompt, Helper.options(config))}
   end,
   max_concurrency: 1,
   timeout: 180_000

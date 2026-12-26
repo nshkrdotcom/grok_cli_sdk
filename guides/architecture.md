@@ -1,15 +1,15 @@
 # Architecture
 
-`cursor_cli_sdk` is a provider-native Elixir SDK above the normalized subprocess
+`grok_cli_sdk` is a provider-native Elixir SDK above the normalized subprocess
 stack. It does not implement its own erlexec transport.
 
 ```mermaid
 flowchart TD
-  App[Application code] --> SDK[CursorCliSdk]
-  SDK --> CoreProfile[CliSubprocessCore.ProviderProfiles.Cursor]
+  App[Application code] --> SDK[GrokCliSdk]
+  SDK --> CoreProfile[CliSubprocessCore.ProviderProfiles.Grok]
   SDK --> CoreSession[CliSubprocessCore.Session]
   CoreSession --> ExecutionPlane[execution_plane subprocess transport]
-  CoreProfile --> Events[Typed CursorCliSdk events]
+  CoreProfile --> Events[Typed GrokCliSdk events]
   SDK --> ASM[agent_session_manager SDK lane]
 ```
 
@@ -17,23 +17,23 @@ flowchart TD
 
 | Layer | Responsibility |
 | --- | --- |
-| `CursorCliSdk.Options` | Typed caller input and validation |
-| `CursorCliSdk.ArgBuilder` | Grok argv rendering |
-| `CursorCliSdk.CLI` | Command resolution and invocation construction |
-| `CursorCliSdk.Runtime.CLI` | Session-shaped runtime used by ASM and streams |
-| `CursorCliSdk.Stream` | Lazy enumerable over runtime events |
-| `CursorCliSdk.Types` | Projection from core events into SDK event structs |
-| `CliSubprocessCore.ProviderProfiles.Cursor` | Canonical Grok NDJSON parser and core invocation profile |
+| `GrokCliSdk.Options` | Typed caller input and validation |
+| `GrokCliSdk.ArgBuilder` | Grok argv rendering |
+| `GrokCliSdk.CLI` | Command resolution and invocation construction |
+| `GrokCliSdk.Runtime.CLI` | Session-shaped runtime used by ASM and streams |
+| `GrokCliSdk.Stream` | Lazy enumerable over runtime events |
+| `GrokCliSdk.Types` | Projection from core events into SDK event structs |
+| `CliSubprocessCore.ProviderProfiles.Grok` | Canonical Grok NDJSON parser and core invocation profile |
 | `execution_plane` | Process execution transport |
 
 ## Boundary Rule
 
 The SDK is provider-native, but it still shares the normalized parser and
-subprocess kernel with other CLI providers. Cursor-specific flags live in
+subprocess kernel with other CLI providers. Grok-specific flags live in
 `Options` and `ArgBuilder`; command execution and event transport stay in
 `cli_subprocess_core` / `execution_plane`.
 
 ## ASM
 
-ASM uses `CursorCliSdk.Runtime.CLI` on its `:sdk` lane. The `:core` lane remains
-available through `CliSubprocessCore.ProviderProfiles.Cursor`.
+ASM uses `GrokCliSdk.Runtime.CLI` on its `:sdk` lane. The `:core` lane remains
+available through `CliSubprocessCore.ProviderProfiles.Grok`.

@@ -16,7 +16,7 @@ authority =
   )
 
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     governed_authority: authority,
     permission_mode: :bypass
   )
@@ -36,7 +36,7 @@ When `governed_authority` is present, these option fields are rejected if set:
 
 ## Rejected Command Fields
 
-`CursorCliSdk.Command.run/2` rejects these command options in governed mode:
+`GrokCliSdk.Command.run/2` rejects these command options in governed mode:
 
 - `:api_key`
 - `:cd`
@@ -53,12 +53,12 @@ When `governed_authority` is present, these option fields are rejected if set:
 
 ## Invocation
 
-In governed mode, `CursorCliSdk.GovernedLaunch.invocation/2` renders the Cursor
+In governed mode, `GrokCliSdk.GovernedLaunch.invocation/2` renders the Grok
 argv but gets command placement from the authority:
 
 ```elixir
 {:ok, command} =
-  CursorCliSdk.GovernedLaunch.invocation(
+  GrokCliSdk.GovernedLaunch.invocation(
     ["-p", "--output-format", "stream-json", "Hello"],
     options
   )

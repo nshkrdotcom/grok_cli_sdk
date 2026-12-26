@@ -1,4 +1,4 @@
-alias CursorCliSdk.Options
+alias GrokCliSdk.Options
 
 options = Options.new!(permission_mode: :bypass, mode: :plan, headers: [{"X-Mode", "plan"}])
 

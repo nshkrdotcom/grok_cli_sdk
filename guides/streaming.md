@@ -1,21 +1,21 @@
 # Streaming
 
-`CursorCliSdk.execute/2` returns a lazy stream of typed events.
+`GrokCliSdk.execute/2` returns a lazy stream of typed events.
 
 ```elixir
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     model: "grok-4.7",
     reasoning_effort: "low",
     permission_mode: :bypass
   )
 
-CursorCliSdk.execute(
+GrokCliSdk.execute(
   "Count from 1 to 3. Reply with only those three numbers, one per line.",
   options
 )
 |> Enum.each(fn
-  %CursorCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
+  %GrokCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
     IO.write(text)
 
   _event ->
@@ -27,17 +27,17 @@ The checked live example is `mix run examples/simple_stream.exs`.
 
 ## Event Projection
 
-The SDK delegates Cursor NDJSON parsing to
-`CliSubprocessCore.ProviderProfiles.Cursor` and then projects core events into
+The SDK delegates Grok NDJSON parsing to
+`CliSubprocessCore.ProviderProfiles.Grok` and then projects core events into
 SDK structs:
 
-- `CursorCliSdk.Types.InitEvent`
-- `CursorCliSdk.Types.MessageEvent`
-- `CursorCliSdk.Types.ThinkingEvent`
-- `CursorCliSdk.Types.ToolUseEvent`
-- `CursorCliSdk.Types.ToolResultEvent`
-- `CursorCliSdk.Types.ResultEvent`
-- `CursorCliSdk.Types.ErrorEvent`
+- `GrokCliSdk.Types.InitEvent`
+- `GrokCliSdk.Types.MessageEvent`
+- `GrokCliSdk.Types.ThinkingEvent`
+- `GrokCliSdk.Types.ToolUseEvent`
+- `GrokCliSdk.Types.ToolResultEvent`
+- `GrokCliSdk.Types.ResultEvent`
+- `GrokCliSdk.Types.ErrorEvent`
 
 ## Assistant Deltas and Final Snapshots
 
@@ -63,5 +63,5 @@ the stderr tail when available, bounded by `max_stderr_buffer_bytes`.
 Increase it for long-running prompts:
 
 ```elixir
-CursorCliSdk.Options.new!(timeout_ms: 600_000)
+GrokCliSdk.Options.new!(timeout_ms: 600_000)
 ```

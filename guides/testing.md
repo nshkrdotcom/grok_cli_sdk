@@ -30,7 +30,7 @@ With provider credentials configured, run:
 mix test.live
 mix run examples/simple_stream.exs
 mix run examples/grok_4_7_low.exs
-mix run examples/promotion_path/sdk_direct_cursor.exs
+mix run examples/promotion_path/sdk_direct_grok.exs
 ```
 
 ## Fixtures
@@ -40,7 +40,7 @@ Fixtures under `test/support/fixtures/` cover:
 - simple assistant response
 - tool use / tool result response
 
-Projection tests parse these through the same core Cursor profile used by live
+Projection tests parse these through the same core Grok profile used by live
 streams.
 
 ## Audits
@@ -50,4 +50,4 @@ Required audits for this SDK:
 - no dynamic atom creation from CLI or JSON input
 - no `System.get_env/1` in `lib/**`
 - no `--prompt` flag in invocation docs or tests
-- no `:workspace` option on `CursorCliSdk.Options`
+- no `:workspace` option on `GrokCliSdk.Options`

@@ -1,37 +1,37 @@
 # ASM Integration
 
-`agent_session_manager` registers Cursor as the fifth provider and can run it
+`agent_session_manager` registers Grok as the fifth provider and can run it
 through two lanes.
 
 | Lane | Runtime |
 | --- | --- |
-| `:core` | `CliSubprocessCore.ProviderProfiles.Cursor` |
-| `:sdk` | `CursorCliSdk.Runtime.CLI` |
+| `:core` | `CliSubprocessCore.ProviderProfiles.Grok` |
+| `:sdk` | `GrokCliSdk.Runtime.CLI` |
 
 ## Dependency
 
-ASM activates the SDK lane when `cursor_cli_sdk` is present:
+ASM activates the SDK lane when `grok_cli_sdk` is present:
 
 ```elixir
-{:cursor_cli_sdk, "~> 0.3.0"}
+{:grok_cli_sdk, "~> 0.3.0"}
 ```
 
-## Start a Cursor SDK Session
+## Start a Grok SDK Session
 
 ```elixir
 {:ok, session} =
   ASM.start_session(
-    provider: :cursor,
+    provider: :grok,
     lane: :sdk,
     permission_mode: :bypass
   )
 ```
 
-## Cursor Native Overrides
+## Grok Native Overrides
 
 ASM common options own provider, cwd, model, auth materialization, execution
-surface, and permission posture. Cursor-specific settings flow through
-`ASM.Options.Cursor` and the provider SDK extension boundary:
+surface, and permission posture. Grok-specific settings flow through
+`ASM.Options.Grok` and the provider SDK extension boundary:
 
 - `mode`
 - `sandbox`
@@ -47,7 +47,7 @@ There is no ASM `:workspace` key. Common `:cwd` maps to Grok `--cwd`.
 ## Examples
 
 ```bash
-mix run --no-start examples/provider_cursor_core_stream.exs -- --provider cursor
-mix run --no-start examples/provider_cursor_sdk_stream.exs -- --provider cursor --lane sdk
-mix run --no-start examples/promotion_path/hybrid_asm_plus_cursor.exs -- --provider cursor --lane sdk
+mix run --no-start examples/provider_grok_core_stream.exs -- --provider grok
+mix run --no-start examples/provider_grok_sdk_stream.exs -- --provider grok --lane sdk
+mix run --no-start examples/promotion_path/hybrid_asm_plus_grok.exs -- --provider grok --lane sdk
 ```

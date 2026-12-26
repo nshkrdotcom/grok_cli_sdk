@@ -1,6 +1,6 @@
 # Getting Started
 
-`CursorCliSdk` runs the Grok CLI (`grok`) from Elixir. The SDK expects
+`GrokCliSdk` runs the Grok CLI (`grok`) from Elixir. The SDK expects
 the CLI to be installed and authenticated before live commands run.
 
 ## Prerequisites
@@ -17,7 +17,7 @@ the CLI to be installed and authenticated before live commands run.
 ```elixir
 def deps do
   [
-    {:cursor_cli_sdk, "~> 0.5.0"}
+    {:grok_cli_sdk, "~> 0.5.0"}
   ]
 end
 ```
@@ -26,18 +26,18 @@ end
 
 ```elixir
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     model: "grok-4.7",
     reasoning_effort: "low",
     permission_mode: :bypass
   )
 
-CursorCliSdk.execute(
+GrokCliSdk.execute(
   "Count from 1 to 3. Reply with only those three numbers, one per line.",
   options
 )
 |> Enum.each(fn
-  %CursorCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
+  %GrokCliSdk.Types.MessageEvent{role: :assistant, delta?: true, content: text} ->
     IO.write(text)
 
   _event ->
@@ -52,9 +52,9 @@ is enumerated and is closed when the stream finishes.
 
 ```elixir
 {:ok, text} =
-  CursorCliSdk.run(
+  GrokCliSdk.run(
     "Reply with exactly: OK",
-    CursorCliSdk.Options.new!(permission_mode: :bypass)
+    GrokCliSdk.Options.new!(permission_mode: :bypass)
   )
 ```
 
@@ -66,7 +66,7 @@ assistant deltas matter.
 
 ```elixir
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     cwd: "/workspace/app",
     permission_mode: :plan
   )
@@ -81,7 +81,7 @@ Run the checked examples under the repository root:
 
 ```bash
 mix run examples/simple_stream.exs
-mix run examples/promotion_path/sdk_direct_cursor.exs
+mix run examples/promotion_path/sdk_direct_grok.exs
 ```
 
 With provider credentials configured, run:

@@ -1,13 +1,13 @@
 # Error Handling
 
-SDK operations return `%CursorCliSdk.Error{}` for normalized failures.
+SDK operations return `%GrokCliSdk.Error{}` for normalized failures.
 
 ```elixir
-case CursorCliSdk.run("Hello") do
+case GrokCliSdk.run("Hello") do
   {:ok, text} ->
     text
 
-  {:error, %CursorCliSdk.Error{kind: :auth_error} = error} ->
+  {:error, %GrokCliSdk.Error{kind: :auth_error} = error} ->
     raise error.message
 end
 ```
@@ -38,11 +38,11 @@ end
 
 ## Stream Errors
 
-`execute/2` emits `%CursorCliSdk.Types.ErrorEvent{}` instead of raising.
+`execute/2` emits `%GrokCliSdk.Types.ErrorEvent{}` instead of raising.
 Fatal stream errors stop the enumerable.
 
 ## Command Errors
 
-Command helpers such as `CursorCliSdk.Command.models/1` and
-`CursorCliSdk.MCP.list/1` return `{:error, %CursorCliSdk.Error{}}` when the CLI
+Command helpers such as `GrokCliSdk.Command.models/1` and
+`GrokCliSdk.MCP.list/1` return `{:error, %GrokCliSdk.Error{}}` when the CLI
 exits non-zero or cannot be launched.

@@ -1,7 +1,7 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
-alias CursorCliSdk.Examples.Helper
-alias CursorCliSdk.Types.{InitEvent, MessageEvent, ResultEvent, ThinkingEvent}
+alias GrokCliSdk.Examples.Helper
+alias GrokCliSdk.Types.{InitEvent, MessageEvent, ResultEvent, ThinkingEvent}
 
 config = Helper.parse!()
 Helper.print_header("simple_stream", config)
@@ -22,7 +22,7 @@ IO.puts("stream:")
 
 {events, delta_text, delta_count, thinking_count} =
   prompt
-  |> CursorCliSdk.execute(options)
+  |> GrokCliSdk.execute(options)
   |> Enum.reduce({[], "", 0, 0}, fn event, {events, delta_text, delta_count, thinking_count} ->
     {delta_text, delta_count, thinking_count} =
       case event do

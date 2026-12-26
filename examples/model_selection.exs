@@ -1,11 +1,11 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
-alias CursorCliSdk.Examples.Helper
+alias GrokCliSdk.Examples.Helper
 
 config = Helper.parse!()
 Helper.print_header("model_selection", config)
 
-{:ok, models} = CursorCliSdk.Models.list(Helper.command_opts(config))
+{:ok, models} = GrokCliSdk.Models.list(Helper.command_opts(config))
 default_model = Enum.find_value(models, fn model -> if model.default?, do: model.id end)
 selected_model = config.model || default_model || "grok-4.7"
 
@@ -14,14 +14,14 @@ IO.puts("requested_model=#{selected_model}")
 
 options = Helper.options(config, model: selected_model)
 
-:ok = CursorCliSdk.Models.validate_model(selected_model, Helper.command_opts(config))
+:ok = GrokCliSdk.Models.validate_model(selected_model, Helper.command_opts(config))
 
 if options.model != selected_model do
-  :ok = CursorCliSdk.Models.validate_model(options.model, Helper.command_opts(config))
+  :ok = GrokCliSdk.Models.validate_model(options.model, Helper.command_opts(config))
 end
 
 {:ok, rendered} =
-  CursorCliSdk.Runtime.CLI.render_for_test(
+  GrokCliSdk.Runtime.CLI.render_for_test(
     prompt: "Model selection render",
     options: options
   )

@@ -1,7 +1,7 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
-alias CursorCliSdk.Examples.Helper
-alias CursorCliSdk.Types.{InitEvent, ResultEvent, ThinkingEvent}
+alias GrokCliSdk.Examples.Helper
+alias GrokCliSdk.Types.{InitEvent, ResultEvent, ThinkingEvent}
 
 config =
   Helper.parse!()
@@ -26,10 +26,10 @@ prompt =
   end
 
 options = Helper.options(config)
-{:ok, cli} = CursorCliSdk.CLI.resolve(cli_command: config.cli_command)
+{:ok, cli} = GrokCliSdk.CLI.resolve(cli_command: config.cli_command)
 
 {:ok, rendered} =
-  CursorCliSdk.Runtime.CLI.render_for_test(
+  GrokCliSdk.Runtime.CLI.render_for_test(
     prompt: prompt,
     options: options
   )
@@ -50,7 +50,7 @@ end
 
 events =
   prompt
-  |> CursorCliSdk.execute(options)
+  |> GrokCliSdk.execute(options)
   |> Enum.to_list()
 
 init = Enum.find(events, &match?(%InitEvent{}, &1))

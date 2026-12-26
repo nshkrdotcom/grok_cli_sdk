@@ -12,7 +12,7 @@ belongs at the application boundary.
 
 ```elixir
 options =
-  CursorCliSdk.Options.new!(
+  GrokCliSdk.Options.new!(
     api_key: System.fetch_env!("XAI_API_KEY"),
     permission_mode: :bypass
   )
@@ -24,7 +24,7 @@ placed in argv.
 You may also provide an explicit env map:
 
 ```elixir
-CursorCliSdk.Options.new!(
+GrokCliSdk.Options.new!(
   env: %{"XAI_API_KEY" => System.fetch_env!("XAI_API_KEY")}
 )
 ```
@@ -48,7 +48,7 @@ authority =
     clear_env?: true
   )
 
-options = CursorCliSdk.Options.new!(governed_authority: authority)
+options = GrokCliSdk.Options.new!(governed_authority: authority)
 ```
 
 When `governed_authority` is present, do not also set `api_key`, `env`, `cwd`,
@@ -56,7 +56,7 @@ When `governed_authority` is present, do not also set `api_key`, `env`, `cwd`,
 
 ## Exit Codes
 
-`CursorCliSdk.Error.from_exit_code/1` maps known CLI exits:
+`GrokCliSdk.Error.from_exit_code/1` maps known CLI exits:
 
 | Exit | Kind |
 | --- | --- |

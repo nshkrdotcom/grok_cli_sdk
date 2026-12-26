@@ -1,14 +1,14 @@
 # Sessions
 
-`CursorCliSdk.Session` wraps Cursor session listing and continuation helpers.
+`GrokCliSdk.Session` wraps Grok session listing and continuation helpers.
 
 ## List Sessions
 
 ```elixir
-{:ok, sessions} = CursorCliSdk.Session.list_sessions()
+{:ok, sessions} = GrokCliSdk.Session.list_sessions()
 ```
 
-Each entry is a `%CursorCliSdk.Session.Entry{}` with:
+Each entry is a `%GrokCliSdk.Session.Entry{}` with:
 
 - `id`
 - `label`
@@ -21,9 +21,9 @@ The parser accepts whitespace- and tab-separated CLI output.
 
 ```elixir
 events =
-  CursorCliSdk.Session.resume_session(
+  GrokCliSdk.Session.resume_session(
     "session-id",
-    CursorCliSdk.Options.new!(permission_mode: :bypass),
+    GrokCliSdk.Options.new!(permission_mode: :bypass),
     "Continue with a short summary."
   )
 
@@ -35,8 +35,8 @@ This sets `Options.resume` and streams through the normal runtime path.
 ## Continue Latest
 
 ```elixir
-CursorCliSdk.Session.continue_latest(
-  CursorCliSdk.Options.new!(permission_mode: :bypass),
+GrokCliSdk.Session.continue_latest(
+  GrokCliSdk.Options.new!(permission_mode: :bypass),
   "Continue the latest conversation."
 )
 |> Enum.to_list()

@@ -1,7 +1,7 @@
 # Configuration
 
-`CursorCliSdk.Configuration` owns numeric runtime defaults. These values are
-read from the `:cursor_cli_sdk` application environment.
+`GrokCliSdk.Configuration` owns numeric runtime defaults. These values are
+read from the `:grok_cli_sdk` application environment.
 
 | Function | Default |
 | --- | --- |
@@ -17,7 +17,7 @@ read from the `:cursor_cli_sdk` application environment.
 ## Configure
 
 ```elixir
-config :cursor_cli_sdk,
+config :grok_cli_sdk,
   stream_timeout_ms: 600_000,
   max_inflight_headless: 2,
   spawn_stagger_ms: 150
@@ -26,12 +26,12 @@ config :cursor_cli_sdk,
 ## Inspect
 
 ```elixir
-CursorCliSdk.Configuration.all()
+GrokCliSdk.Configuration.all()
 ```
 
 ## Concurrency
 
-Cursor's headless process can reject or exit quickly when many invocations are
+Grok's headless process can reject or exit quickly when many invocations are
 spawned at once. Use `max_inflight_headless` in owner tooling and stagger start
 times by `spawn_stagger_ms` when dispatching batches.
 

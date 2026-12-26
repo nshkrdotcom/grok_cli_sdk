@@ -1,6 +1,6 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
-alias CursorCliSdk.Examples.Helper
+alias GrokCliSdk.Examples.Helper
 
 config = Helper.parse!()
 Helper.print_header("mode_agent_plan_ask", config)

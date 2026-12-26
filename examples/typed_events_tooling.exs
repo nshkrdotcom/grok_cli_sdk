@@ -1,4 +1,4 @@
-alias CursorCliSdk.Types.{
+alias GrokCliSdk.Types.{
   InitEvent,
   MessageEvent,
   ResultEvent,
@@ -18,7 +18,7 @@ lines = [
 
 events =
   Enum.flat_map(lines, fn line ->
-    {:ok, parsed} = CursorCliSdk.Types.parse_event(line)
+    {:ok, parsed} = GrokCliSdk.Types.parse_event(line)
     parsed
   end)
 

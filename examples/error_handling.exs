@@ -1,4 +1,4 @@
-alias CursorCliSdk.{Command, Options}
+alias GrokCliSdk.{Command, Options}
 
 case Options.new(timeout_ms: 0) do
   {:error, error} -> IO.puts("invalid_options=#{Exception.message(error)}")

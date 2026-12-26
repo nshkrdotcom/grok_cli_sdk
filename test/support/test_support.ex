@@ -1,4 +1,4 @@
-defmodule CursorCliSdk.TestSupport do
+defmodule GrokCliSdk.TestSupport do
   @moduledoc false
 
   def tmp_dir!(prefix) do
@@ -17,7 +17,7 @@ defmodule CursorCliSdk.TestSupport do
   end
 
   def executable_script!(body) when is_binary(body) do
-    dir = tmp_dir!("cursor-cli-sdk-script")
+    dir = tmp_dir!("grok-cli-sdk-script")
     path = Path.join(dir, "agent")
     File.write!(path, "#!/usr/bin/env bash\nset -euo pipefail\n" <> body)
     File.chmod!(path, 0o755)

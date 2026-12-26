@@ -1,14 +1,14 @@
-alias CursorCliSdk.{GovernedLaunch, Options}
+alias GrokCliSdk.{GovernedLaunch, Options}
 
 authority = [
-  authority_ref: "authority://cursor/example",
-  credential_lease_ref: "lease://cursor/example",
-  connector_instance_ref: "connector-instance://cursor/example",
-  connector_binding_ref: "connector-binding://cursor/example",
-  provider_account_ref: "provider-account://cursor/example",
-  native_auth_assertion_ref: "native-auth://cursor/example",
-  target_ref: "target://cursor/example",
-  operation_policy_ref: "operation-policy://cursor/example",
+  authority_ref: "authority://grok/example",
+  credential_lease_ref: "lease://grok/example",
+  connector_instance_ref: "connector-instance://grok/example",
+  connector_binding_ref: "connector-binding://grok/example",
+  provider_account_ref: "provider-account://grok/example",
+  native_auth_assertion_ref: "native-auth://grok/example",
+  target_ref: "target://grok/example",
+  operation_policy_ref: "operation-policy://grok/example",
   command: "/authority/bin/grok",
   cwd: "/workspace",
   env: %{"XAI_API_KEY" => "materialized"},
