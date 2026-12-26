@@ -11,3 +11,4 @@ grok_cli_sdk-*.tar
 /xai-sdk-ts/
 /acp-python-sdk/
 /acp-typescript-sdk/
+*.tar

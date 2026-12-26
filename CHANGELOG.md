@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   at the top of the README.
 - Make `examples/simple_stream.exs` print live assistant deltas, and default
   the example suite to `grok-4.7` with `--reasoning-effort low`.
+- Print each `simple_stream.exs` assistant delta with elapsed milliseconds so
+  a live run shows the stream instead of one final burst.
 - Accept `:output_schema`, `:max_turns`, `:tools`, `:disallowed_tools`,
   `:allow`, and `:deny`, emit the matching Grok flags, and project
   `structured_output` onto `ResultEvent.object`.
