@@ -6,3 +6,4 @@ erl_crash.dump
 *.ez
 cursor_cli_sdk-*.tar
 /tmp/
+/grok-build/
