@@ -40,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Treat native `--json-schema` as blocked on Grok Build 2.0 unified login.
   The structured-output example reports that block and exits 20 so
   `run_all.sh` skips it.
+- Drop the leftover 0.3 migration guide and refresh the guides for
+  `grok_cli_sdk` 0.5.0, including ASM `~> 0.5.0`, live examples, streaming
+  proof, and the blocked `--json-schema` path.
 - Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
   release, then move the Core requirement forward to 0.12.0.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

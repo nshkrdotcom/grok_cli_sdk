@@ -25,6 +25,11 @@ end)
 
 The checked live example is `mix run examples/simple_stream.exs`.
 
+A short reply such as `1 2 3` can arrive as several assistant deltas in one
+burst after thinking. That still counts as streaming. Prove it by counting
+`MessageEvent` values with `delta?: true` before the final snapshot, not by
+waiting for the three lines to appear a second apart.
+
 ## Event Projection
 
 The SDK delegates Grok NDJSON parsing to

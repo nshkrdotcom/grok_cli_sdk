@@ -42,5 +42,4 @@ GrokCliSdk.Session.continue_latest(
 |> Enum.to_list()
 ```
 
-This sets `Options.continue` for runtimes that expose latest-session
-continuation.
+This sets `Options.continue`, which emits Grok `--continue`.

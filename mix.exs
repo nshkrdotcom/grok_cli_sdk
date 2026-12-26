@@ -135,7 +135,6 @@ defmodule GrokCliSdk.MixProject do
         "guides/mcp.md": [title: "MCP"],
         "guides/testing.md": [title: "Testing"],
         "guides/provider_behavior_manifest.md": [title: "Provider Behavior Manifest"],
-        "guides/migrating-to-0.3.md": [title: "Migrating to 0.3"],
         "examples/README.md": [title: "Examples", filename: "examples"],
         "CHANGELOG.md": [title: "Changelog"],
         LICENSE: [title: "License"]
@@ -166,7 +165,7 @@ defmodule GrokCliSdk.MixProject do
           "guides/testing.md"
         ],
         Examples: ["examples/README.md"],
-        Reference: ["guides/migrating-to-0.3.md", "CHANGELOG.md", "LICENSE"]
+        Reference: ["CHANGELOG.md", "LICENSE"]
       ],
       groups_for_modules: [
         "Public API": [

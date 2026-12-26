@@ -30,7 +30,11 @@ With provider credentials configured, run:
 mix test.live
 mix run examples/simple_stream.exs
 mix run examples/grok_4_7_low.exs
+mix run examples/headless_tools.exs
+mix run examples/session_resume_continue.exs
+mix run examples/structured_output.exs
 mix run examples/promotion_path/sdk_direct_grok.exs
+bash examples/run_all.sh
 ```
 
 ## Fixtures

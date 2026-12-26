@@ -13,7 +13,7 @@ through two lanes.
 ASM activates the SDK lane when `grok_cli_sdk` is present:
 
 ```elixir
-{:grok_cli_sdk, "~> 0.3.0"}
+{:grok_cli_sdk, "~> 0.5.0"}
 ```
 
 ## Start a Grok SDK Session
@@ -47,7 +47,12 @@ surface, and permission posture. Grok-specific settings flow through
 - `disallowed_tools`
 - `allow`
 - `deny`
+- `reasoning_effort`
+- `api_key` and `env`
 - exact continuation through `--resume`
+
+Native `--json-schema` is blocked on Grok Build 2.0 unified login when that
+login uses Cursor-managed inference. ASM still forwards `:output_schema`.
 
 There is no ASM `:workspace` key. Common `:cwd` maps to Grok `--cwd`.
 

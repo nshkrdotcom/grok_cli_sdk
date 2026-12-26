@@ -84,15 +84,17 @@ Run the checked examples under the repository root:
 
 ```bash
 mix run examples/simple_stream.exs
+mix run examples/grok_4_7_low.exs
+mix run examples/headless_tools.exs
+mix run examples/session_resume_continue.exs
 mix run examples/promotion_path/sdk_direct_grok.exs
-```
-
-With provider credentials configured, run:
-
-```bash
-mix run examples/simple_stream.exs
 bash examples/run_all.sh
 ```
+
+Live examples default to `grok-4.7` and `--reasoning-effort low`.
+`examples/structured_output.exs` still emits `--json-schema`. On this Grok
+Build 2.0 unified login that flag is blocked, so the example exits 20 and
+`run_all.sh` skips it.
 
 The HexDocs Examples page is sourced from
 [examples/README.md](../examples/README.md).

@@ -56,4 +56,10 @@ Behavior evidence for `grok_cli_sdk` and the Grok CLI (`grok`) on the
 
 | Command | Result |
 | --- | --- |
-| `mix test.live` | Run during the 2026-12-25 Grok retarget |
+| `mix test.live` | Live Grok CLI gate |
+| `examples/simple_stream.exs` | Assistant deltas arrive before the final snapshot |
+| `examples/grok_4_7_low.exs` | Live `grok-4.7` / `low` run |
+| `examples/headless_tools.exs` | Live tool allowlist, denylist, and `--max-turns` |
+| `examples/session_resume_continue.exs` | Live resume by session id |
+| `examples/structured_output.exs` | Emits `--json-schema`; skips with exit 20 when this login blocks the flag |
+| `bash examples/run_all.sh` | 19 pass / 1 skip / 0 fail on 2026-12-25 |
