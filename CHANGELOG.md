@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Hex packaging still declares the Hex requirement.
 - Accept `:reasoning_effort` and emit Grok `--reasoning-effort` from the
   resolved model payload.
+- State the Grok CLI, default model `grok-4.7`, and reasoning-effort support
+  at the top of the README.
 - Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
   release, then move the Core requirement forward to 0.12.0.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

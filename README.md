@@ -9,7 +9,18 @@
 
 # CursorCliSdk
 
-Elixir SDK for the Grok CLI (`grok`) on the Cursor provider slot. It runs
+**0.5.0 runs the Grok CLI.** The default command is `grok`. On 2026-12-25,
+`grok models` reported default model `grok-4.7`. The same catalog listed
+`grok-4.6` and `grok-4.5`, plus other hosted models such as `composer-2.5`.
+Reasoning effort is passed as `--reasoning-effort`. For `grok-4.7` the CLI
+accepts `low`, `medium`, `high`, and `xhigh`. Bypass permission emits
+`--always-approve`.
+
+The Hex package remains `cursor_cli_sdk`. The OTP app remains
+`:cursor_cli_sdk`. The Elixir modules remain `CursorCliSdk.*`. The provider
+slot remains `:cursor`.
+
+Elixir SDK for the Grok CLI (`grok`) on that Cursor provider slot. It runs
 Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
 into typed Elixir events, exposes synchronous and streaming APIs, and provides
 governed launch, MCP, model, session, and ASM integration helpers.

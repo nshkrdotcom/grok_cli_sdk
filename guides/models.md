@@ -20,6 +20,11 @@ end)
 The function returns `{:ok, nil}` when Grok does not mark a default model in
 the command output.
 
+On 2026-12-25, `grok models` reported default model `grok-4.7`. The Grok
+family entries in that listing were `grok-4.7`, `grok-4.6`, and `grok-4.5`.
+The same listing also included other hosted models, including `composer-2.5`.
+Live `grok models` output is the authority for the current catalog.
+
 ## Validate a Model
 
 ```elixir

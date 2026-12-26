@@ -1,6 +1,6 @@
 # MCP
 
-`CursorCliSdk.MCP` wraps Cursor's MCP command group.
+`CursorCliSdk.MCP` wraps the Grok CLI `mcp` command group.
 
 ```elixir
 {:ok, servers} = CursorCliSdk.MCP.list()
@@ -19,9 +19,9 @@ CursorCliSdk.run(
 )
 ```
 
-`approve_mcps` is a Cursor-native option. In ASM it belongs in the Cursor
+`approve_mcps` is a Cursor-slot option. In ASM it belongs in the Cursor
 provider options or native override boundary, not in common provider-agnostic
-options.
+options. The installed Grok CLI still accepts `--approve-mcps`.
 
 ## Command Options
 

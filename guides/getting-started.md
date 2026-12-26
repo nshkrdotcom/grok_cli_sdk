@@ -8,6 +8,9 @@ the CLI to be installed and authenticated before live commands run.
 - Elixir 1.19 or later
 - Grok CLI available as `grok` on `PATH`, or an explicit `cli_command`
 - Grok authentication through `grok login` or a caller-provided `XAI_API_KEY`
+- Optional model and effort selection. The 2026-12-25 default model is
+  `grok-4.7`. Pass `model:` and `reasoning_effort:` when a run must pin those
+  values.
 
 ## Install
 

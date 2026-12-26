@@ -7,3 +7,7 @@ erl_crash.dump
 cursor_cli_sdk-*.tar
 /tmp/
 /grok-build/
+/xai-sdk-python/
+/xai-sdk-ts/
+/acp-python-sdk/
+/acp-typescript-sdk/
