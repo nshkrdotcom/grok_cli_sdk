@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Stop invoking `create-chat`; Grok treats that token as a prompt.
 - Materialize `Options.api_key` as `XAI_API_KEY`.
 - Require `cli_subprocess_core ~> 0.12.0`.
+- Accept `:reasoning_effort` and emit Grok `--reasoning-effort` from the
+  resolved model payload.
 - Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
   release, then move the Core requirement forward to 0.12.0.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.

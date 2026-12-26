@@ -9,6 +9,7 @@ defmodule CursorCliSdk.ArgBuilder do
     []
     |> add_required_flags(opts)
     |> add_model(opts)
+    |> add_reasoning_effort(opts)
     |> add_cwd(opts)
     |> add_resume(opts)
     |> add_continue(opts)
@@ -35,6 +36,10 @@ defmodule CursorCliSdk.ArgBuilder do
   end
 
   defp add_model(args, %Options{} = opts), do: add_pair(args, "--model", resolved_model(opts))
+
+  defp add_reasoning_effort(args, %Options{} = opts),
+    do: add_pair(args, "--reasoning-effort", resolved_reasoning(opts))
+
   defp add_cwd(args, %Options{cwd: cwd}), do: add_pair(args, "--cwd", cwd)
   defp add_resume(args, %Options{resume: resume}), do: add_pair(args, "--resume", resume)
 
@@ -93,4 +98,10 @@ defmodule CursorCliSdk.ArgBuilder do
   end
 
   defp resolved_model(%Options{model: model}), do: model
+
+  defp resolved_reasoning(%Options{model_payload: payload} = opts) when is_map(payload) do
+    Map.get(payload, :reasoning, Map.get(payload, "reasoning")) || opts.reasoning_effort
+  end
+
+  defp resolved_reasoning(%Options{reasoning_effort: reasoning_effort}), do: reasoning_effort
 end

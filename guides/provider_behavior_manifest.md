@@ -23,7 +23,7 @@ Behavior evidence for `cursor_cli_sdk` and the Grok CLI (`grok`) on the
 | MCP | `CursorCliSdk.MCP` wraps `grok mcp ...` commands |
 | Models | `CursorCliSdk.Models` wraps and parses `grok models` |
 | Sessions | `CursorCliSdk.Session` wraps list, resume, and continue helpers |
-| Live gate | `mix test.live`, `examples/simple_stream.exs`, `examples/promotion_path/sdk_direct_cursor.exs` |
+| Live gate | `mix test.live`, `examples/simple_stream.exs`, `examples/grok_4_7_low.exs`, `examples/promotion_path/sdk_direct_cursor.exs` |
 
 ## Flags Claimed By SDK Docs
 
@@ -34,6 +34,7 @@ Behavior evidence for `cursor_cli_sdk` and the Grok CLI (`grok`) on the
 | `--include-partial-messages` | Core Cursor profile invocation tests |
 | `--cwd <cwd>` | SDK/core invocation contract tests |
 | `--model <model>` | SDK ArgBuilder tests |
+| `--reasoning-effort <effort>` | SDK ArgBuilder tests and `examples/grok_4_7_low.exs` |
 | `--resume <session_id>` | SDK ArgBuilder and session tests |
 | `--mode <mode>` | SDK ArgBuilder tests |
 | `--always-approve` | `CliSubprocessCore.ProviderFeatures.permission_args(:cursor, :bypass)` |

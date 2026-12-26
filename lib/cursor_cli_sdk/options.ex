@@ -21,6 +21,7 @@ defmodule CursorCliSdk.Options do
           governed_authority: CliSubprocessCore.GovernedAuthority.t() | keyword() | map() | nil,
           model_payload: CliSubprocessCore.ModelRegistry.selection() | nil,
           model: String.t() | nil,
+          reasoning_effort: String.t() | atom() | nil,
           mode: mode(),
           api_key: String.t() | nil,
           cli_command: String.t() | nil,
@@ -47,6 +48,7 @@ defmodule CursorCliSdk.Options do
             governed_authority: nil,
             model_payload: nil,
             model: nil,
+            reasoning_effort: nil,
             mode: :agent,
             api_key: nil,
             cli_command: nil,
@@ -126,12 +128,27 @@ defmodule CursorCliSdk.Options do
   defp normalize_model_input!(%__MODULE__{} = opts) do
     case ModelInput.normalize(:cursor, Map.from_struct(opts)) do
       {:ok, normalized} ->
-        %{opts | model_payload: normalized.selection, model: normalized.selection.resolved_model}
+        %{
+          opts
+          | model_payload: normalized.selection,
+            model: normalized.selection.resolved_model,
+            reasoning_effort: normalized.selection.reasoning
+        }
 
-      {:error, _reason} ->
-        opts
+      {:error, reason} ->
+        if requested_reasoning_effort?(opts) do
+          raise ArgumentError, "invalid Cursor model input: #{inspect(reason)}"
+        else
+          opts
+        end
     end
   end
+
+  defp requested_reasoning_effort?(%__MODULE__{reasoning_effort: value})
+       when value not in [nil, ""],
+       do: true
+
+  defp requested_reasoning_effort?(_opts), do: false
 
   defp validation_message(%{issues: [%{path: path} | _], message: message})
        when is_list(path) and path != [] do

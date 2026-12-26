@@ -29,6 +29,7 @@ With provider credentials configured, run:
 ```bash
 mix test.live
 mix run examples/simple_stream.exs
+mix run examples/grok_4_7_low.exs
 mix run examples/promotion_path/sdk_direct_cursor.exs
 ```
 

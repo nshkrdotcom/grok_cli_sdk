@@ -15,6 +15,7 @@ defmodule CursorCliSdk.Schema.Options do
         governed_authority: Conventions.optional_any(),
         model_payload: Conventions.optional_any(),
         model: Conventions.optional_trimmed_string(),
+        reasoning_effort: reasoning_effort_schema(),
         mode: mode_schema(),
         api_key: Conventions.optional_trimmed_string(),
         cli_command: Conventions.optional_trimmed_string(),
@@ -86,6 +87,30 @@ defmodule CursorCliSdk.Schema.Options do
   end
 
   @doc false
+  def normalize_reasoning_effort(value, opts),
+    do: normalize_reasoning_effort(value, [], opts)
+
+  @doc false
+  def normalize_reasoning_effort(value, _args, _opts) do
+    case value do
+      nil ->
+        {:ok, nil}
+
+      atom when is_atom(atom) ->
+        {:ok, Atom.to_string(atom)}
+
+      binary when is_binary(binary) ->
+        case String.trim(binary) do
+          "" -> {:ok, nil}
+          trimmed -> {:ok, trimmed}
+        end
+
+      other ->
+        {:error, "reasoning_effort must be a string or atom, got #{inspect(other)}"}
+    end
+  end
+
+  @doc false
   def normalize_output_format(value, opts),
     do: normalize_output_format(value, "stream-json", opts)
 
@@ -109,6 +134,15 @@ defmodule CursorCliSdk.Schema.Options do
 
   defp mode_schema, do: Conventions.default_enum(@mode_values, :agent)
   defp permission_schema, do: Conventions.default_enum(@permission_values, :default)
+
+  defp reasoning_effort_schema do
+    Zoi.optional(
+      Zoi.nullish(
+        Zoi.any()
+        |> Zoi.transform({__MODULE__, :normalize_reasoning_effort, []})
+      )
+    )
+  end
 
   defp output_format_schema do
     Zoi.default(
@@ -140,6 +174,7 @@ defmodule CursorCliSdk.Schema.Options do
       governed_authority: Map.get(parsed, :governed_authority),
       model_payload: Map.get(parsed, :model_payload),
       model: blank_to_nil(Map.get(parsed, :model)),
+      reasoning_effort: blank_to_nil(Map.get(parsed, :reasoning_effort)),
       mode: Map.get(parsed, :mode, :agent),
       api_key: blank_to_nil(Map.get(parsed, :api_key)),
       cli_command: blank_to_nil(Map.get(parsed, :cli_command)),

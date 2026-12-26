@@ -9,6 +9,7 @@ cd "$PROJECT_DIR"
 EXAMPLES=(
   "simple_stream"
   "sync_run"
+  "grok_4_7_low"
   "model_selection"
   "mode_agent_plan_ask"
   "permission_and_trust"
@@ -35,7 +36,8 @@ Examples:
   bash examples/run_all.sh
   bash examples/run_all.sh simple_stream
   bash examples/run_all.sh promotion_path/sdk_direct_cursor --cwd /repo
-  bash examples/run_all.sh --cli-command /path/to/agent
+  bash examples/run_all.sh --cli-command /path/to/grok
+  bash examples/run_all.sh grok_4_7_low --model grok-4.7 --effort low
 EOF
 }
 

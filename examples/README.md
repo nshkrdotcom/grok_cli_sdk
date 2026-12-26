@@ -13,7 +13,8 @@ Run one example:
 
 ```bash
 mix run examples/simple_stream.exs
-mix run examples/model_selection.exs -- --model grok-4.7
+mix run examples/grok_4_7_low.exs
+mix run examples/model_selection.exs -- --model grok-4.7 --effort low
 ```
 
 Run all examples:
@@ -34,6 +35,7 @@ Shared flags:
 - `--cwd <path>`
 - `--cli-command <path>`
 - `--model <id>`
+- `--effort <level>` (`--reasoning-effort` is accepted as the same flag)
 - `--prompt <text>`
 - `--danger-full-access`
 - `--ssh-host <host>`
@@ -51,6 +53,7 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | --- | --- |
 | `simple_stream.exs` | `CursorCliSdk.execute/2`, typed stream projection |
 | `sync_run.exs` | `CursorCliSdk.run/2` blocking API |
+| `grok_4_7_low.exs` | Live Grok CLI run pinned to `grok-4.7` and `--reasoning-effort low` |
 | `model_selection.exs` | `CursorCliSdk.Models`, model validation, `--model` rendering |
 | `mode_agent_plan_ask.exs` | `Options.mode` rendering |
 | `permission_and_trust.exs` | permission mode and trust flag rendering |

@@ -10,6 +10,7 @@ defmodule CursorCliSdk.Examples.Helper do
       cwd: nil,
       cli_command: nil,
       model: nil,
+      reasoning_effort: nil,
       prompt: @default_prompt,
       danger_full_access?: false,
       ssh_host: nil,
@@ -27,6 +28,7 @@ defmodule CursorCliSdk.Examples.Helper do
     |> put_if(:cwd, config.cwd)
     |> put_if(:cli_command, config.cli_command)
     |> put_if(:model, config.model)
+    |> put_if(:reasoning_effort, config.reasoning_effort)
     |> put_if(:execution_surface, execution_surface(config))
     |> CursorCliSdk.Options.new!()
   end
@@ -113,6 +115,7 @@ defmodule CursorCliSdk.Examples.Helper do
     IO.puts("cwd=#{inspect(config.cwd)}")
     IO.puts("cli_command=#{inspect(config.cli_command)}")
     IO.puts("model=#{inspect(config.model)}")
+    IO.puts("reasoning_effort=#{inspect(config.reasoning_effort)}")
     IO.puts("permission_mode=#{inspect(permission_mode(config))}")
   end
 
@@ -134,6 +137,18 @@ defmodule CursorCliSdk.Examples.Helper do
 
   defp parse_args(["--model", value | rest], config), do: parse_args(rest, %{config | model: value})
   defp parse_args(["--model=" <> value | rest], config), do: parse_args(rest, %{config | model: value})
+
+  defp parse_args(["--effort", value | rest], config),
+    do: parse_args(rest, %{config | reasoning_effort: value})
+
+  defp parse_args(["--effort=" <> value | rest], config),
+    do: parse_args(rest, %{config | reasoning_effort: value})
+
+  defp parse_args(["--reasoning-effort", value | rest], config),
+    do: parse_args(rest, %{config | reasoning_effort: value})
+
+  defp parse_args(["--reasoning-effort=" <> value | rest], config),
+    do: parse_args(rest, %{config | reasoning_effort: value})
 
   defp parse_args(["--prompt", value | rest], config),
     do: parse_args(rest, %{config | prompt: value})

@@ -45,6 +45,26 @@ defmodule CursorCliSdk.ArgBuilderTest do
     assert ArgBuilder.build_args(opts, prompt) == core_invocation.args
   end
 
+  test "build_args/2 emits --reasoning-effort from the resolved model payload" do
+    opts = Options.new!(model: "grok-4.7", reasoning_effort: :low, permission_mode: :bypass)
+    prompt = "What is the capital of France?"
+
+    assert {:ok, core_invocation} =
+             CoreCursor.build_invocation(
+               prompt: prompt,
+               cli_path: "grok",
+               model_payload: opts.model_payload,
+               permission_mode: opts.permission_mode
+             )
+
+    args = ArgBuilder.build_args(opts, prompt)
+    assert args == core_invocation.args
+    assert Enum.chunk_every(args, 2, 1, :discard) |> Enum.member?(["--model", "grok-4.7"])
+
+    assert Enum.chunk_every(args, 2, 1, :discard)
+           |> Enum.member?(["--reasoning-effort", "low"])
+  end
+
   test "does not put api keys on argv" do
     opts = Options.validate!(%Options{api_key: "secret"})
     args = ArgBuilder.build_args(opts, "Hi")

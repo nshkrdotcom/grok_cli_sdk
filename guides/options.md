@@ -8,6 +8,7 @@ options =
   CursorCliSdk.Options.new!(
     cwd: "/workspace/app",
     model: "grok-4.7",
+    reasoning_effort: :low,
     mode: :ask,
     permission_mode: :bypass,
     approve_mcps: true
@@ -21,6 +22,7 @@ options =
 | `:cli_command` | Optional command path. Defaults to provider resolution for `grok`. |
 | `:cwd` | Process cwd and Grok `--cwd <cwd>`. This is the only workspace field. |
 | `:model` | Model name passed as `--model`. |
+| `:reasoning_effort` | Reasoning effort passed as `--reasoning-effort`. Allowed values come from the selected model's catalog entry. |
 | `:api_key` | Materialized as `XAI_API_KEY` in the child env, never argv. |
 | `:env` | Additional child environment map for standalone runs. |
 | `:timeout_ms` | Stream receive timeout. |
