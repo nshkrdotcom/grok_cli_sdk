@@ -18,7 +18,9 @@ mix run examples/model_selection.exs -- --model grok-4.7 --effort low
 ```
 
 Live examples default to `grok-4.7` and `--reasoning-effort low`.
-`simple_stream.exs` prints each assistant delta with elapsed milliseconds as it arrives.
+`simple_stream.exs` writes each text delta immediately. It prints the time
+to the first and last deltas and checks that the assembled text matches
+the final result. The answer appears once, even when the CLI sends a snapshot.
 `structured_output.exs` requests `--json-schema` and reads
 `ResultEvent.object`. Native `--json-schema` is blocked on this Grok Build
 2.0 unified login; the example then prints the block and exits 20 so
@@ -60,7 +62,7 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 
 | Example | SDK surface |
 | --- | --- |
-| `simple_stream.exs` | Live `GrokCliSdk.execute/2` stream that prints each assistant delta with elapsed milliseconds |
+| `simple_stream.exs` | Live `GrokCliSdk.execute/2` stream that prints text as it arrives and verifies the final answer |
 | `sync_run.exs` | `GrokCliSdk.run/2` blocking API on `grok-4.7` low |
 | `grok_4_7_low.exs` | Live Grok CLI run pinned to `grok-4.7` and `--reasoning-effort low` |
 | `structured_output.exs` | Live `--json-schema` run that reads `ResultEvent.object`, or skips with exit 20 when the current login blocks the flag |

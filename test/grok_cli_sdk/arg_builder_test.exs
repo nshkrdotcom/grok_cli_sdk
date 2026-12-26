@@ -81,6 +81,15 @@ defmodule GrokCliSdk.ArgBuilderTest do
            |> Enum.member?(["--reasoning-effort", "low"])
   end
 
+  test "keeps option-like prompts positional on both launch paths" do
+    for prompt <- ["--always-approve", "-v", "---\ntext"] do
+      assert {:ok, command} = CoreGrok.build_invocation(command: "grok", prompt: prompt)
+      args = ArgBuilder.build_args(%Options{}, prompt)
+      assert args == command.args
+      assert Enum.take(args, -2) == ["--", prompt]
+    end
+  end
+
   test "does not put api keys on argv" do
     opts = Options.validate!(%Options{api_key: "secret"})
     args = ArgBuilder.build_args(opts, "Hi")

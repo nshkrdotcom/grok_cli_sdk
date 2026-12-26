@@ -26,11 +26,15 @@ defmodule GrokCliSdk.ReleasePreparationTest do
              List.keyfind(standalone_deps(["hex.build"]), :cli_subprocess_core, 0)
   end
 
-  test "a sibling checkout is used when Core is unpublished" do
+  test "local development uses a Core sibling when present and Hex otherwise" do
     assert {:cli_subprocess_core, opts} =
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
 
-    assert opts[:path] == "../cli_subprocess_core"
+    if File.regular?(Path.expand("../cli_subprocess_core/mix.exs", @repo_root)) do
+      assert opts == [path: "../cli_subprocess_core", override: true]
+    else
+      assert opts == "~> 0.12.0"
+    end
   end
 
   test "package metadata is complete for the first Hex release" do

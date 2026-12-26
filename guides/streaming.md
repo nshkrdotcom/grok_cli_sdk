@@ -23,12 +23,12 @@ GrokCliSdk.execute(
 end)
 ```
 
-The checked live example is `mix run examples/simple_stream.exs`.
-
-A short reply such as `1 2 3` can arrive as several assistant deltas in one
-burst after thinking. That still counts as streaming. Prove it by counting
-`MessageEvent` values with `delta?: true` before the final snapshot, not by
-waiting for the three lines to appear a second apart.
+Run `mix run examples/simple_stream.exs` or
+`bash examples/run_all.sh simple_stream`. The example writes text as it arrives,
+then reports `delta_count`, `first_delta_ms`, `last_delta_ms` and `delta_span_ms`.
+It checks that the joined deltas match the completed result without replaying
+the answer. These times measure delivery to the SDK. A short reply can arrive
+in a single burst, and the terminal controls how often it redraws.
 
 ## Event Projection
 

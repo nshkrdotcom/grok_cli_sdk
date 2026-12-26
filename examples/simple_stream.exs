@@ -9,7 +9,7 @@ Helper.print_header("simple_stream", config)
 prompt =
   case config.prompt do
     "Reply with exactly: GROK_SDK_EXAMPLE_OK" ->
-      "Write six short numbered sentences about rivers. Do not use tools."
+      "Write 12 numbered facts about rivers, about 15 words each. One per line. Do not use tools."
 
     other ->
       other
@@ -21,55 +21,53 @@ started_ms = System.monotonic_time(:millisecond)
 IO.puts("prompt=#{inspect(prompt)}")
 IO.puts("stream:")
 
-{events, delta_text, delta_count, thinking_count, first_delta_ms, last_delta_ms} =
+events =
   prompt
   |> GrokCliSdk.execute(options)
-  |> Enum.reduce({[], "", 0, 0, nil, nil}, fn event,
-                                             {events, delta_text, delta_count, thinking_count,
-                                              first_delta_ms, last_delta_ms} ->
-    {delta_text, delta_count, thinking_count, first_delta_ms, last_delta_ms} =
-      case event do
-        %MessageEvent{role: :assistant, delta?: true, content: content}
-        when is_binary(content) ->
-          elapsed_ms = System.monotonic_time(:millisecond) - started_ms
-          IO.puts("+#{elapsed_ms}ms #{inspect(content)}")
-          first_delta_ms = first_delta_ms || elapsed_ms
+  |> Enum.map(fn event ->
+    elapsed = System.monotonic_time(:millisecond) - started_ms
 
-          {delta_text <> content, delta_count + 1, thinking_count, first_delta_ms, elapsed_ms}
+    case event do
+      %MessageEvent{role: :assistant, delta?: true, content: text} ->
+        IO.write(text)
 
-        %ThinkingEvent{} ->
-          {delta_text, delta_count, thinking_count + 1, first_delta_ms, last_delta_ms}
+      _ ->
+        :ok
+    end
 
-        _event ->
-          {delta_text, delta_count, thinking_count, first_delta_ms, last_delta_ms}
-      end
-
-    {[event | events], delta_text, delta_count, thinking_count, first_delta_ms, last_delta_ms}
+    {elapsed, event}
   end)
 
-events = Enum.reverse(events)
-init = Enum.find(events, &match?(%InitEvent{}, &1))
-result = Enum.find(events, &match?(%ResultEvent{}, &1))
-result_text = Helper.result_text(events)
-delta_span_ms = if first_delta_ms && last_delta_ms, do: last_delta_ms - first_delta_ms, else: 0
+IO.puts("")
+
+deltas =
+  for {ms, %MessageEvent{role: :assistant, delta?: true, content: text}} <- events,
+      text != "",
+      do: {ms, text}
+
+if length(deltas) < 2 do
+  Mix.raise("expected more than one streamed assistant delta, got #{length(deltas)}")
+end
+
+{first_ms, _} = hd(deltas)
+{last_ms, _} = List.last(deltas)
+init = Enum.find_value(events, fn {_, e} -> match?(%InitEvent{}, e) && e end)
+result = Enum.find_value(events, fn {_, e} -> match?(%ResultEvent{}, e) && e end)
+
+unless init && match?(%ResultEvent{status: :completed}, result) do
+  Mix.raise("expected a live Grok init and completed result")
+end
+
+if Enum.map_join(deltas, &elem(&1, 1)) != result.result do
+  Mix.raise("streamed assistant deltas did not match the final result")
+end
 
 IO.puts("event_count=#{length(events)}")
-IO.puts("delta_count=#{delta_count}")
-IO.puts("delta_span_ms=#{delta_span_ms}")
-IO.puts("thinking_event_count=#{thinking_count}")
-IO.puts("init_model=#{inspect(init && init.model)}")
-IO.puts("result_status=#{inspect(result && result.status)}")
-IO.puts("delta_text=#{inspect(delta_text)}")
-IO.puts("result_text=#{inspect(result_text)}")
-
-if is_nil(init) do
-  Mix.raise("expected a live Grok init event")
-end
-
-if delta_count < 2 do
-  Mix.raise("expected more than one streamed assistant delta, got #{delta_count}")
-end
-
-unless is_binary(result_text) and String.trim(result_text) != "" do
-  Mix.raise("expected streamed assistant text, got #{inspect(result_text)}")
-end
+IO.puts("delta_count=#{length(deltas)}")
+IO.puts("first_delta_ms=#{first_ms}")
+IO.puts("last_delta_ms=#{last_ms}")
+IO.puts("delta_span_ms=#{last_ms - first_ms}")
+IO.puts("thinking_event_count=#{Enum.count(events, &match?({_, %ThinkingEvent{}}, &1))}")
+IO.puts("init_model=#{inspect(init.model)}")
+IO.puts("result_status=#{inspect(result.status)}")
+IO.puts("stream_matches_result=true")

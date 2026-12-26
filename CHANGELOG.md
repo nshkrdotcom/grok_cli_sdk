@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Keep prompts beginning with a dash separate from CLI options.
+- Stream the live example directly to stdout and verify the assembled text
+  against the completed result without printing the answer again.
 - Rename the Hex package to `grok_cli_sdk`, the OTP app to
   `:grok_cli_sdk`, the Elixir modules to `GrokCliSdk.*`, and the GitHub
   repository to `nshkrdotcom/grok_cli_sdk`. The provider slot is `:grok`.

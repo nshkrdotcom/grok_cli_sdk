@@ -28,8 +28,11 @@ defmodule GrokCliSdk.ArgBuilder do
     |> add_repeat("--allow", opts.allow)
     |> add_repeat("--deny", opts.deny)
     |> add_permission(opts.permission_mode)
-    |> Kernel.++([prompt])
+    |> add_prompt(prompt)
   end
+
+  defp add_prompt(args, "-" <> _ = prompt), do: args ++ ["--", prompt]
+  defp add_prompt(args, prompt), do: args ++ [prompt]
 
   defp add_required_flags(args, %Options{output_format: output_format} = opts) do
     args = args ++ ["-p", "--output-format", output_format]
