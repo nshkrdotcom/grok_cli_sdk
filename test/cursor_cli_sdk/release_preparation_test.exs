@@ -23,7 +23,14 @@ defmodule CursorCliSdk.ReleasePreparationTest do
 
   test "publish mode selects the current cli_subprocess_core from Hex" do
     assert {:cli_subprocess_core, "~> 0.12.0"} =
+             List.keyfind(standalone_deps(["hex.build"]), :cli_subprocess_core, 0)
+  end
+
+  test "a sibling checkout is used when Core is unpublished" do
+    assert {:cli_subprocess_core, opts} =
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
+
+    assert opts[:path] == "../cli_subprocess_core"
   end
 
   test "package metadata is complete for the first Hex release" do
@@ -102,14 +109,19 @@ defmodule CursorCliSdk.ReleasePreparationTest do
   defp dep_name({name, _requirement}), do: name
   defp dep_name({name, _requirement, _opts}), do: name
 
-  defp standalone_deps do
+  defp standalone_deps(args \\ []) do
     code =
-      "Mix.Project.config()[:deps] |> :erlang.term_to_binary() |> Base.encode64() |> IO.puts()"
+      """
+      Mix.start()
+      Mix.Project.in_project(:cursor_cli_sdk, ".", fn _ ->
+        Mix.Project.config()[:deps] |> :erlang.term_to_binary() |> Base.encode64() |> IO.puts()
+      end)
+      """
 
     {output, 0} =
-      System.cmd("mix", ["run", "--no-start", "--no-compile", "--no-deps-check", "-e", code],
+      System.cmd("elixir", ["-e", code | args],
         cd: Path.expand("../..", __DIR__),
-        env: [{"MIX_WORKSPACE_OPS_BOOTSTRAP", nil}, {"MIX_EXS", nil}],
+        env: [{"MIX_EXS", nil}],
         stderr_to_stdout: true
       )
 

@@ -1,5 +1,3 @@
-if bootstrap = System.get_env("MIX_WORKSPACE_OPS_BOOTSTRAP"), do: Code.require_file(bootstrap)
-
 defmodule CursorCliSdk.MixProject do
   use Mix.Project
 
@@ -49,7 +47,7 @@ defmodule CursorCliSdk.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.12.0"}),
+      cli_subprocess_core_dep(),
       {:jason, "~> 1.4.5"},
       {:zoi, "~> 0.19.0 or ~> 0.20.1"},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
@@ -62,10 +60,26 @@ defmodule CursorCliSdk.MixProject do
     "Elixir SDK for the Grok CLI with streaming, governed launch, MCP helpers, and ASM integration."
   end
 
-  defp workspace_dep(committed) do
-    if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
-      do: apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__]),
-      else: committed
+  defp cli_subprocess_core_dep do
+    sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core")
+  end
+
+  defp sibling_dep(app, requirement, relative_path) do
+    if local_sibling?(relative_path) do
+      {app, path: relative_path, override: true}
+    else
+      {app, requirement}
+    end
+  end
+
+  defp local_sibling?(relative_path) do
+    not hex_packaging_task?() and
+      not Enum.member?(Path.split(__DIR__), "deps") and
+      File.exists?(Path.expand(Path.join(relative_path, "mix.exs"), __DIR__))
+  end
+
+  defp hex_packaging_task? do
+    Enum.any?(System.argv(), &(&1 in ["hex.build", "hex.publish"]))
   end
 
   defp package do
