@@ -12,17 +12,17 @@ defmodule GrokCliSdk.ReleasePreparationTest do
     :inference
   ]
 
-  test "release metadata targets Grok CLI SDK 0.5.0 on Elixir 1.19" do
+  test "release metadata targets Grok CLI SDK 0.6.0 on Elixir 1.19" do
     project = Mix.Project.config()
 
-    assert project[:version] == "0.5.0"
+    assert project[:version] == "0.6.0"
     assert project[:elixir] == "~> 1.19"
-    assert project[:docs][:source_ref] == "v0.5.0"
+    assert project[:docs][:source_ref] == "v0.6.0"
     assert project[:homepage_url] == "https://hex.pm/packages/grok_cli_sdk"
   end
 
   test "publish mode selects the current cli_subprocess_core from Hex" do
-    assert {:cli_subprocess_core, "~> 0.12.0"} =
+    assert {:cli_subprocess_core, "~> 0.13.0"} =
              List.keyfind(standalone_deps(["hex.build"]), :cli_subprocess_core, 0)
   end
 
@@ -33,7 +33,7 @@ defmodule GrokCliSdk.ReleasePreparationTest do
     if File.regular?(Path.expand("../cli_subprocess_core/mix.exs", @repo_root)) do
       assert opts == [path: "../cli_subprocess_core", override: true]
     else
-      assert opts == "~> 0.12.0"
+      assert opts == "~> 0.13.0"
     end
   end
 

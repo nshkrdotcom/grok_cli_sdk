@@ -2,7 +2,7 @@ defmodule GrokCliSdk.MixProject do
   use Mix.Project
 
   @app :grok_cli_sdk
-  @version "0.5.0"
+  @version "0.6.0"
   @source_url "https://github.com/nshkrdotcom/grok_cli_sdk"
   @homepage_url "https://hex.pm/packages/grok_cli_sdk"
   @docs_url "https://hexdocs.pm/grok_cli_sdk"
@@ -61,7 +61,7 @@ defmodule GrokCliSdk.MixProject do
   end
 
   defp cli_subprocess_core_dep do
-    sibling_dep(:cli_subprocess_core, "~> 0.12.0", "../cli_subprocess_core")
+    sibling_dep(:cli_subprocess_core, "~> 0.13.0", "../cli_subprocess_core")
   end
 
   defp sibling_dep(app, requirement, relative_path) do

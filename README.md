@@ -32,13 +32,13 @@ Use Elixir 1.19 or later. Add the SDK to your dependencies in `mix.exs`.
 ```elixir
 def deps do
   [
-    {:grok_cli_sdk, "~> 0.5.0"}
+    {:grok_cli_sdk, "~> 0.6.0"}
   ]
 end
 ```
 
 Run `mix deps.get`. Mix also installs
-[`cli_subprocess_core ~> 0.12.0`](https://hex.pm/packages/cli_subprocess_core),
+[`cli_subprocess_core ~> 0.13.0`](https://hex.pm/packages/cli_subprocess_core),
 which manages the subprocess and parses the CLI’s newline-delimited JSON.
 
 Install Grok on the machine that will run your application. Put `grok` on
@@ -295,6 +295,10 @@ cloud agents, and the Grok terminal UI are separate integrations.
 - [Grok CLI](https://x.ai)
 - [cli_subprocess_core](https://github.com/nshkrdotcom/cli_subprocess_core)
 - [agent_session_manager](https://github.com/nshkrdotcom/agent_session_manager)
+
+## Observing cleanup
+
+Use `GrokCliSdk.execute_attempt/3` for a single-use stream or `GrokCliSdk.Runtime.CLI.start_attempt/2` for a session. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 

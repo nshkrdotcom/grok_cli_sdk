@@ -14,8 +14,8 @@ Include both dependencies to use the SDK lane.
 
 ```elixir
 [
-  {:agent_session_manager, "~> 0.18.0"},
-  {:grok_cli_sdk, "~> 0.5.0"}
+  {:agent_session_manager, "~> 0.19.0"},
+  {:grok_cli_sdk, "~> 0.6.0"}
 ]
 ```
 

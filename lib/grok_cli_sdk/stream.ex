@@ -16,7 +16,8 @@ defmodule GrokCliSdk.Stream do
       :projection_state,
       :receive_timeout_ms
     ]
-    defstruct session: nil,
+    defstruct attempt: nil,
+              session: nil,
               session_ref: nil,
               session_monitor_ref: nil,
               session_event_tag: nil,
@@ -30,17 +31,48 @@ defmodule GrokCliSdk.Stream do
 
   @spec execute(String.t(), Options.t()) :: Enumerable.t(Types.stream_event())
   def execute(prompt, %Options{} = options \\ %Options{}) when is_binary(prompt) do
-    Stream.resource(fn -> start(prompt, options) end, &receive_next/1, &cleanup/1)
+    execute(prompt, options, nil)
   end
 
-  defp start(prompt, %Options{} = options) do
+  def execute(prompt, options, attempt) do
+    Stream.resource(
+      fn ->
+        case CliSubprocessCore.Attempt.claim(attempt) do
+          :ok -> start_once(prompt, options, attempt)
+          {:error, reason} -> {:error, Error.normalize(reason, kind: :stream_start_failed)}
+        end
+      end,
+      &receive_next/1,
+      &cleanup/1
+    )
+  end
+
+  defp start_once(prompt, options, attempt) do
+    case start(prompt, options, attempt) do
+      {:error, _} = error ->
+        CliSubprocessCore.Attempt.finish(attempt, :failed)
+        CliSubprocessCore.Attempt.flush(attempt)
+        error
+
+      state ->
+        state
+    end
+  end
+
+  defp start(prompt, %Options{} = options, attempt) do
     session_ref = make_ref()
 
-    case CLI.start_session(prompt: prompt, options: options, subscriber: {self(), session_ref}) do
+    case CLI.start_session(
+           attempt: attempt,
+           prompt: prompt,
+           options: options,
+           subscriber: {self(), session_ref}
+         ) do
       {:ok, session, %{info: info, projection_state: projection_state}} ->
         session_monitor_ref = Process.monitor(session)
 
         %State{
+          attempt: attempt,
           session: session,
           session_ref: session_ref,
           session_monitor_ref: session_monitor_ref,
@@ -68,6 +100,9 @@ defmodule GrokCliSdk.Stream do
 
   defp receive_next(%State{} = state) do
     receive do
+      {:cli_attempt_stopped, id} when id == state.attempt.attempt_id ->
+        {:halt, %{state | done?: true}}
+
       {event_tag, ref, {:event, %CoreEvent{} = event}}
       when event_tag == state.session_event_tag and ref == state.session_ref ->
         handle_core_event(event, state)
@@ -77,6 +112,8 @@ defmodule GrokCliSdk.Stream do
         {:halt, %{state | done?: true}}
     after
       state.receive_timeout_ms ->
+        CliSubprocessCore.Attempt.finish(state.attempt, :timed_out)
+
         event =
           %ErrorEvent{
             severity: "fatal",
@@ -153,6 +190,10 @@ defmodule GrokCliSdk.Stream do
   end
 
   defp cleanup(%State{} = state) do
+    if state.attempt && !state.done?,
+      do: CliSubprocessCore.Attempt.cancel(state.attempt, :consumer_closed)
+
+    CliSubprocessCore.Attempt.flush(state.attempt)
     Process.demonitor(state.session_monitor_ref, [:flush])
     _ = CLI.close(state.session)
     :ok

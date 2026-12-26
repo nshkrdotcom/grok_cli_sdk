@@ -9,6 +9,13 @@ defmodule GrokCliSdk do
   alias GrokCliSdk.{Error, Options, Stream}
   alias GrokCliSdk.Types.{ErrorEvent, MessageEvent, ResultEvent}
 
+  @doc "Return a lazy, single-use stream and a CliSubprocessCore.Attempt handle."
+  def execute_attempt(prompt, options \\ %Options{}, control \\ []) do
+    with {:ok, h} <- CliSubprocessCore.Attempt.open(control) do
+      {:ok, GrokCliSdk.Stream.execute(prompt, options, h), h}
+    end
+  end
+
   @spec execute(String.t(), Options.t()) :: Enumerable.t(GrokCliSdk.Types.stream_event())
   def execute(prompt, %Options{} = options \\ %Options{}) when is_binary(prompt) do
     Stream.execute(prompt, options)

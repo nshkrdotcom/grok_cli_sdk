@@ -19,7 +19,7 @@ the CLI to be installed and authenticated before live commands run.
 ```elixir
 def deps do
   [
-    {:grok_cli_sdk, "~> 0.5.0"}
+    {:grok_cli_sdk, "~> 0.6.0"}
   ]
 end
 ```
