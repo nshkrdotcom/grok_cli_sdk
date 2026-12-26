@@ -22,19 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Stop invoking `create-chat`; Grok treats that token as a prompt.
 - Materialize `Options.api_key` as `XAI_API_KEY`. The installed CLI also
   accepts legacy `GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset.
-  Current public docs brand the platform SpaceXSI; the credential name
-  stayed `XAI_API_KEY`.
 - Require `cli_subprocess_core ~> 0.12.0`.
 - Use a sibling Core checkout for local Mix when that checkout is present.
   Hex packaging still declares the Hex requirement.
 - Accept `:reasoning_effort` and emit Grok `--reasoning-effort` from the
   resolved model payload.
-- State the Grok CLI, default model `grok-4.7`, and reasoning-effort support
-  at the top of the README.
-- Make `examples/simple_stream.exs` print live assistant deltas, and default
-  the example suite to `grok-4.7` with `--reasoning-effort low`.
-- Print each `simple_stream.exs` assistant delta with elapsed milliseconds so
-  a live run shows the stream instead of one final burst.
+- Report the first and last delta timestamps and the elapsed time in the
+  streaming example. Live examples use `grok-4.7` with low effort by default.
 - Accept `:output_schema`, `:max_turns`, `:tools`, `:disallowed_tools`,
   `:allow`, and `:deny`, emit the matching Grok flags, and project
   `structured_output` onto `ResultEvent.object`.
@@ -43,11 +37,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Treat native `--json-schema` as blocked on Grok Build 2.0 unified login.
   The structured-output example reports that block and exits 20 so
   `run_all.sh` skips it.
-- Drop the leftover 0.3 migration guide and refresh the guides for
-  `grok_cli_sdk` 0.5.0, including ASM `~> 0.5.0`, live examples, streaming
-  proof, and the blocked `--json-schema` path.
-- Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
-  release, then move the Core requirement forward to 0.12.0.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
 
 ## [0.4.1] - 2026-09-29
@@ -55,7 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Update all dependency requirements and regenerate lockfiles against current published releases, including `cli_subprocess_core ~> 0.9.3`.
-
 
 ## [0.4.0] - 2026-09-17
 

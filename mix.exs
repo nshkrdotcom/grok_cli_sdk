@@ -134,7 +134,6 @@ defmodule GrokCliSdk.MixProject do
         "guides/asm-integration.md": [title: "ASM Integration"],
         "guides/mcp.md": [title: "MCP"],
         "guides/testing.md": [title: "Testing"],
-        "guides/provider_behavior_manifest.md": [title: "Provider Behavior Manifest"],
         "examples/README.md": [title: "Examples", filename: "examples"],
         "CHANGELOG.md": [title: "Changelog"],
         LICENSE: [title: "License"]
@@ -161,7 +160,6 @@ defmodule GrokCliSdk.MixProject do
           "guides/mcp.md"
         ],
         Operations: [
-          "guides/provider_behavior_manifest.md",
           "guides/testing.md"
         ],
         Examples: ["examples/README.md"],

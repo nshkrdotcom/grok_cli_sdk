@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/grok_cli_sdk.svg" alt="GrokCliSdk" width="200"/>
+  <img src="assets/grok_cli_sdk.svg" alt="GrokCliSdk" width="200" height="200">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/grok_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fgrok_cli_sdk-24292e?logo=github" alt="GitHub"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
+  <a href="https://github.com/nshkrdotcom/grok_cli_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fgrok__cli__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/grok_cli_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # GrokCliSdk
@@ -18,48 +18,36 @@ accepts `low`, `medium`, `high`, and `xhigh`. Bypass permission emits
 
 The Hex package is `grok_cli_sdk`. The OTP app is `:grok_cli_sdk`. The
 Elixir modules are `GrokCliSdk.*`. The provider slot is `:grok`. This
-0.5.0 release is the first package under those names. The previous Hex
-package was [`cursor_cli_sdk`](https://hex.pm/packages/cursor_cli_sdk);
-its last published version is 0.4.1, and that package will be retired
-later.
+0.5.0 release is the first package under those names.
+
+The last runtime release of [`cursor_cli_sdk`](https://hex.pm/packages/cursor_cli_sdk)
+was 0.4.1. The planned final patch, 0.4.2, announces its retirement and keeps
+the Cursor runtime unchanged.
 
 Elixir SDK for the Grok CLI (`grok`) on the `:grok` provider slot. It runs
 Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
 into typed Elixir events, exposes synchronous and streaming APIs, and provides
 governed launch, MCP, model, session, and ASM integration helpers.
 
-## GROK ROADMAP
+## Grok roadmap
 
-As of 2026-12-25 this roadmap is based on
-[xai-org/grok-build](https://github.com/xai-org/grok-build)
-`SOURCE_REV` `559751fdcec02d413e4c57c8832ab275e4f44980` (clone HEAD
-`2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8`, 2026-09-29) and installed CLI
-`grok 2.0.25 (d45bc0d81417, public 1.0.116)`.
-
-**In this 0.5.0 checkout**
+**Supported in 0.5.0 with [Grok Build](https://github.com/xai-org/grok-build) 2.0.25**
 
 - Headless `stream-json`, `grok-4.7`, `--reasoning-effort`, streaming deltas
 - `--json-schema` structured output, lifted onto `ResultEvent.object`
 - Headless `--tools`, `--disallowed-tools`, `--allow`, `--deny`, `--max-turns`
 - Session resume/continue in the SDK, and ASM exact continuation for `:grok`
 
-Native `--json-schema` is blocked on Grok Build 2.0 unified login. This
-host's current login uses Cursor-managed inference, and the CLI refuses
-the flag. The SDK still emits `--json-schema` and still lifts a
-schema-conforming reply onto `ResultEvent.object` when the CLI accepts
-the flag. Ordinary runs, streaming, tools, and resume work on the current
-login. `examples/structured_output.exs` reports the block and exits 20 so
-`run_all.sh` skips it.
+Grok Build 2.0.25 rejects `--json-schema` on unified logins using
+Cursor-managed inference. Streaming, tools and resume still work. The
+structured output example reports this limitation with exit code 20,
+which the example runner counts as a skip.
 
-**Deferred: ACP**
+**Deferred ACP support**
 
-ACP (`grok agent stdio`) is a long-lived JSON-RPC session, not another
-headless flag. Do not pile it into `grok_cli_sdk` alone. Generic ACP framing,
-session lifecycle, and permission round-trips belong in `cli_subprocess_core`
-or in a shared layer between core and the provider SDKs, so
-`agent_session_manager` can stay a session runtime. Whether that shared layer
-should be a new package is still open. Anything reusable by more than one SDK
-should be built once, in the generic owner.
+`grok agent stdio` uses a long-lived JSON-RPC session. Shared transport,
+session lifecycle and permission handling belong in Core or a shared
+protocol library. This SDK would adapt Grok-specific events and options.
 
 **Later CLI / SDK work**
 
@@ -88,7 +76,6 @@ should be built once, in the generic owner.
 - [ASM Integration](guides/asm-integration.md)
 - [MCP](guides/mcp.md)
 - [Testing](guides/testing.md)
-- [Provider Behavior Manifest](guides/provider_behavior_manifest.md)
 - [Examples](examples/README.md)
 - [GROK ROADMAP](#grok-roadmap)
 - [Changelog](CHANGELOG.md)
@@ -272,3 +259,7 @@ See [ASM Integration](guides/asm-integration.md).
 - [Grok CLI](https://x.ai)
 - [cli_subprocess_core](https://github.com/nshkrdotcom/cli_subprocess_core)
 - [agent_session_manager](https://github.com/nshkrdotcom/agent_session_manager)
+
+## License
+
+Licensed under the [MIT License](LICENSE).
