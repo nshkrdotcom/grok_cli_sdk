@@ -18,7 +18,10 @@ accepts `low`, `medium`, `high`, and `xhigh`. Bypass permission emits
 
 The Hex package is `grok_cli_sdk`. The OTP app is `:grok_cli_sdk`. The
 Elixir modules are `GrokCliSdk.*`. The provider slot is `:grok`. This
-0.5.0 release is the first package under those names.
+0.5.0 release is the first package under those names. The previous Hex
+package was [`cursor_cli_sdk`](https://hex.pm/packages/cursor_cli_sdk);
+its last published version is 0.4.1, and that package will be retired
+later.
 
 Elixir SDK for the Grok CLI (`grok`) on the `:grok` provider slot. It runs
 Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
