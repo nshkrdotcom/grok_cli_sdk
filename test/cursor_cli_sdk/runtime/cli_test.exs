@@ -10,7 +10,7 @@ defmodule CursorCliSdk.Runtime.CLITest do
              CLI.render_for_test(
                prompt: "Hi",
                options: %Options{
-                 cli_command: "agent",
+                 cli_command: "grok",
                  cwd: "/tmp/work",
                  api_key: "secret",
                  permission_mode: :bypass
@@ -19,8 +19,8 @@ defmodule CursorCliSdk.Runtime.CLITest do
 
     assert rendered.provider == :cursor
     assert rendered.cwd == "/tmp/work"
-    assert rendered.env["CURSOR_API_KEY"] == "secret"
-    assert "--force" in rendered.args
+    assert rendered.env["XAI_API_KEY"] == "secret"
+    assert "--always-approve" in rendered.args
     refute "secret" in rendered.args
   end
 
@@ -28,7 +28,7 @@ defmodule CursorCliSdk.Runtime.CLITest do
     assert {:error, %ArgumentError{} = error} =
              CLI.start_session(
                prompt: "Hi",
-               options: %Options{cli_command: "agent"},
+               options: %Options{cli_command: "grok"},
                subscriber: self()
              )
 

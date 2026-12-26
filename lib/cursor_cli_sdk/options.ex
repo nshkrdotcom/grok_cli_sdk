@@ -1,9 +1,9 @@
 defmodule CursorCliSdk.Options do
   @moduledoc """
-  Options for a Cursor Agent CLI headless invocation.
+  Options for a Grok CLI headless invocation.
 
   `:cwd` is the single workspace placement field. It is used as the process cwd
-  and is mapped to Cursor's `--workspace` flag by `CursorCliSdk.ArgBuilder`.
+  and is mapped to Grok's `--cwd` flag by `CursorCliSdk.ArgBuilder`.
   """
 
   alias CliSubprocessCore.{ExecutionSurface, ModelInput}

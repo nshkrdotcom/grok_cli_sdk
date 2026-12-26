@@ -9,9 +9,9 @@ launch boundaries.
 ```elixir
 authority =
   CliSubprocessCore.GovernedAuthority.new!(
-    command: "agent",
+    command: "grok",
     cwd: "/workspace/app",
-    env: %{"CURSOR_API_KEY" => token},
+    env: %{"XAI_API_KEY" => token},
     clear_env?: true
   )
 
@@ -59,7 +59,7 @@ argv but gets command placement from the authority:
 ```elixir
 {:ok, command} =
   CursorCliSdk.GovernedLaunch.invocation(
-    ["-p", "--trust", "--output-format", "stream-json", "Hello"],
+    ["-p", "--output-format", "stream-json", "Hello"],
     options
   )
 ```

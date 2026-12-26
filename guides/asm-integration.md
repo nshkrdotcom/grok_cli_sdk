@@ -42,7 +42,7 @@ surface, and permission posture. Cursor-specific settings flow through
 - `plugin_dirs`
 - `headers`
 
-There is no ASM `:workspace` key. Common `:cwd` maps to Cursor `--workspace`.
+There is no ASM `:workspace` key. Common `:cwd` maps to Grok `--cwd`.
 
 ## Examples
 

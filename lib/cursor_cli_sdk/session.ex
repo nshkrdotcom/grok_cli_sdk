@@ -53,11 +53,19 @@ defmodule CursorCliSdk.Session do
 
   defp parse_line(""), do: :error
 
+  defp parse_line("(no label)"), do: :error
+
+  defp parse_line("SESSION ID" <> _rest), do: :error
+
   defp parse_line(line) do
     cond do
       String.contains?(line, "\t") ->
         [id | rest] = String.split(line, "\t")
         {:ok, %Entry{id: id, label: Enum.join(rest, "\t"), raw_line: line}}
+
+      uuid_line?(line) ->
+        [id | rest] = String.split(line, ~r/\s+/, parts: 2)
+        {:ok, %Entry{id: id, label: List.first(rest), raw_line: line}}
 
       String.contains?(line, " ") ->
         [id | rest] = String.split(line, " ", parts: 2)
@@ -66,5 +74,12 @@ defmodule CursorCliSdk.Session do
       true ->
         {:ok, %Entry{id: line, raw_line: line}}
     end
+  end
+
+  defp uuid_line?(line) do
+    String.match?(
+      line,
+      ~r/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(\s|$)/
+    )
   end
 end

@@ -1,5 +1,5 @@
 defmodule CursorCliSdk.CLI do
-  @moduledoc "Cursor Agent CLI command resolution and invocation rendering."
+  @moduledoc "Grok CLI command resolution and invocation rendering."
 
   alias CliSubprocessCore.{Command, CommandSpec, ProviderCLI}
   alias CursorCliSdk.{ArgBuilder, Error, GovernedLaunch, Options}
@@ -68,7 +68,7 @@ defmodule CursorCliSdk.CLI do
   def build_env(%Options{api_key: api_key, env: env}) do
     env
     |> normalize_env()
-    |> maybe_put_env("CURSOR_API_KEY", api_key)
+    |> maybe_put_env("XAI_API_KEY", api_key)
   end
 
   defp maybe_put_cli_path(opts, nil), do: opts

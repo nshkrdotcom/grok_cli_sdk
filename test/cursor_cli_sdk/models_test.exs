@@ -3,10 +3,22 @@ defmodule CursorCliSdk.ModelsTest do
 
   alias CursorCliSdk.Models
 
-  test "parse/1 handles default marker and labels" do
+  test "parse/1 reads Grok model list banners and default markers" do
+    output = """
+    You are logged in with cursor.com.
+
+    Default model: grok-4.7
+
+    Available models:
+      - default
+      * grok-4.7 (default)
+      - grok-4.6
+    """
+
     assert [
-             %Models.Model{id: "composer-2.5-fast", default?: true},
-             %Models.Model{id: "gpt-5", label: "GPT 5"}
-           ] = Models.parse("* composer-2.5-fast Composer\n  gpt-5 GPT 5\n")
+             %Models.Model{id: "default", default?: false},
+             %Models.Model{id: "grok-4.7", default?: true},
+             %Models.Model{id: "grok-4.6", default?: false}
+           ] = Models.parse(output)
   end
 end

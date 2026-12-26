@@ -12,11 +12,11 @@ args =
     "Permission render"
   )
 
-Helper.assert_arg(args, "--force")
+Helper.assert_arg(args, "--always-approve")
 Helper.assert_arg_pair(args, "--mode", "plan")
 
 if "--trust" in args do
-  Mix.raise("trust: false should omit --trust: #{inspect(args)}")
+  Mix.raise("trust should not emit --trust: #{inspect(args)}")
 end
 
 IO.puts("trust_flag_omitted=true")

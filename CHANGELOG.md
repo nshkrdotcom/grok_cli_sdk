@@ -7,16 +7,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-- Refresh CLI Subprocess Core to 0.11.0 and update the dependency lock.
-
-Next release: **0.4.2**.
+## [0.5.0] - 2026-12-25
 
 ### Changed
 
-- Require `cli_subprocess_core ~> 0.9.5` and Zoi 0.19.0; refresh all dependency requirements and the complete Hex lockfile to current stable releases.
-- Consume the current shared model catalogs and independently published Execution Plane component releases.
+- Retarget the SDK to the Grok CLI. Default command is `grok`, bypass
+  permission emits `--always-approve`, and argv uses native Grok flags.
+- Parse `grok models` output, map `status` to `grok whoami`, and map session
+  listing to `grok sessions list`.
+- Stop invoking `create-chat`; Grok treats that token as a prompt.
+- Materialize `Options.api_key` as `XAI_API_KEY`.
+- Require `cli_subprocess_core ~> 0.12.0`.
+- Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
+  release, then move the Core requirement forward to 0.12.0.
+- Refresh the lockfile, including `earmark_parser` 1.4.49.
 
 ## [0.4.1] - 2026-09-29
 

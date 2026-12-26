@@ -1,10 +1,10 @@
 defmodule CursorCliSdk.Models do
-  @moduledoc "Cursor model-list helpers."
+  @moduledoc "Grok model-list helpers."
 
   alias CursorCliSdk.Command
 
   defmodule Model do
-    @moduledoc "Cursor model entry."
+    @moduledoc "Grok model entry."
     @enforce_keys [:id]
     defstruct [:id, :label, default?: false, raw_line: nil]
 
@@ -43,12 +43,30 @@ defmodule CursorCliSdk.Models do
     |> String.split("\n", trim: true)
     |> Enum.map(&String.trim/1)
     |> Enum.reject(&(&1 == ""))
-    |> Enum.map(&parse_line/1)
+    |> Enum.flat_map(&parse_line/1)
   end
 
   defp parse_line(line) do
-    default? = String.starts_with?(line, "*")
-    cleaned = line |> String.trim_leading("*") |> String.trim()
+    cond do
+      String.starts_with?(line, "* ") or line == "*" ->
+        [model_from_entry(line, true)]
+
+      String.starts_with?(line, "- ") ->
+        [model_from_entry(line, false)]
+
+      true ->
+        []
+    end
+  end
+
+  defp model_from_entry(line, default?) do
+    cleaned =
+      line
+      |> String.trim_leading("*")
+      |> String.trim_leading("-")
+      |> String.trim()
+      |> String.replace(~r/\s+\(default\)$/, "")
+
     [id | rest] = String.split(cleaned, ~r/\s+/, parts: 2)
     %Model{id: id, label: List.first(rest), default?: default?, raw_line: line}
   end

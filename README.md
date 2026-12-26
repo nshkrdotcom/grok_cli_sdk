@@ -9,12 +9,10 @@
 
 # CursorCliSdk
 
-Next release: **0.4.2** (unreleased).
-
-Elixir SDK for the Cursor Agent CLI (`agent`). It runs Cursor's headless
-stream-json mode through `cli_subprocess_core`, projects NDJSON into typed
-Elixir events, exposes synchronous and streaming APIs, and provides governed
-launch, MCP, model, session, and ASM integration helpers.
+Elixir SDK for the Grok CLI (`grok`) on the Cursor provider slot. It runs
+Grok's headless stream-json mode through `cli_subprocess_core`, projects NDJSON
+into typed Elixir events, exposes synchronous and streaming APIs, and provides
+governed launch, MCP, model, session, and ASM integration helpers.
 
 ## Documentation Menu
 
@@ -44,29 +42,29 @@ launch, MCP, model, session, and ASM integration helpers.
 - Typed event projection for init, assistant message, thinking, tool use, tool result, result, and error events
 - Shared Cursor parser and invocation contract from `CliSubprocessCore.ProviderProfiles.Cursor`
 - Governed launch validation that rejects caller command, cwd, env, API key, and execution-surface smuggling
-- Cursor command helpers for version, models, status, chat creation, sessions, and MCP commands
+- Grok command helpers for version, models, whoami, sessions, and MCP commands
 - Session resume and continue helpers
 - Runtime configuration for timeouts, stderr buffering, and headless spawn staggering
 - ASM SDK lane support through `agent_session_manager`
 
 ## Installation
 
-CursorCliSdk 0.4.2 requires Elixir 1.19 or later.
+CursorCliSdk 0.5.0 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:cursor_cli_sdk, "~> 0.4.2"}
+    {:cursor_cli_sdk, "~> 0.5.0"}
   ]
 end
 ```
 
-The `agent` binary must be available on `PATH`, or pass `cli_command:` in
-standalone options. Authenticate with Cursor's CLI login flow or materialize
-`CURSOR_API_KEY` through `CursorCliSdk.Options.api_key`, `Options.env`, or a
+The `grok` binary must be available on `PATH`, or pass `cli_command:` in
+standalone options. Authenticate with `grok login` or materialize
+`XAI_API_KEY` through `CursorCliSdk.Options.api_key`, `Options.env`, or a
 governed launch authority.
 
-The package depends on `cli_subprocess_core ~> 0.11.0`. That lower package must
+The package depends on `cli_subprocess_core ~> 0.12.0`. That lower package must
 be available before a Hex-only installation can resolve.
 
 ## Authentication
@@ -76,7 +74,7 @@ Standalone callers provide credentials explicitly:
 ```elixir
 options =
   CursorCliSdk.Options.new!(
-    api_key: System.fetch_env!("CURSOR_API_KEY"),
+    api_key: System.fetch_env!("XAI_API_KEY"),
     permission_mode: :bypass
   )
 ```
@@ -118,13 +116,13 @@ Workspace placement:
 options =
   CursorCliSdk.Options.new!(
     cwd: "/workspace/app",
-    model: "composer-2.5-fast",
+    model: "grok-4.7",
     permission_mode: :plan
   )
 ```
 
-`cwd` is the only workspace field. It becomes the process cwd and Cursor's
-`--workspace <cwd>` argv pair.
+`cwd` is the only workspace field. It becomes the process cwd and Grok's
+`--cwd <cwd>` argv pair.
 
 Sessions:
 
@@ -169,7 +167,7 @@ examples; ASM provider examples live in `agent_session_manager/examples`.
 The canonical streaming command shape is:
 
 ```bash
-agent -p --trust --output-format stream-json --stream-partial-output [options] "prompt text"
+grok -p --output-format stream-json --include-partial-messages [options] "prompt text"
 ```
 
 The prompt is positional. There is no `--prompt` flag in this SDK contract.
@@ -187,14 +185,14 @@ See [ASM Integration](guides/asm-integration.md).
 
 | Symptom | Check |
 | --- | --- |
-| `agent` not found | Install Cursor Agent CLI or pass `cli_command:` |
-| Auth failure / exit 41 | Confirm CLI login or materialized `CURSOR_API_KEY` |
+| `grok` not found | Install the Grok CLI or pass `cli_command:` |
+| Auth failure / exit 41 | Confirm `grok login` or materialized `XAI_API_KEY` |
 | Immediate exit in many concurrent runs | Lower app concurrency or increase `spawn_stagger_ms` |
 | Stream timeout | Increase `timeout_ms` on `CursorCliSdk.Options` |
 | No assistant text from `run/2` | Inspect streaming events with `execute/2` and stderr diagnostics |
 
 ## Links
 
-- [Cursor CLI documentation](https://cursor.com/docs/cli/overview)
+- [Grok CLI](https://x.ai)
 - [cli_subprocess_core](https://github.com/nshkrdotcom/cli_subprocess_core)
 - [agent_session_manager](https://github.com/nshkrdotcom/agent_session_manager)

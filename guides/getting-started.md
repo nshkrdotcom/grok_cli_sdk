@@ -1,20 +1,20 @@
 # Getting Started
 
-`CursorCliSdk` runs the Cursor Agent CLI (`agent`) from Elixir. The SDK expects
+`CursorCliSdk` runs the Grok CLI (`grok`) from Elixir. The SDK expects
 the CLI to be installed and authenticated before live commands run.
 
 ## Prerequisites
 
 - Elixir 1.19 or later
-- Cursor Agent CLI available as `agent` on `PATH`, or an explicit `cli_command`
-- Cursor authentication through CLI login or a caller-provided `CURSOR_API_KEY`
+- Grok CLI available as `grok` on `PATH`, or an explicit `cli_command`
+- Grok authentication through `grok login` or a caller-provided `XAI_API_KEY`
 
 ## Install
 
 ```elixir
 def deps do
   [
-    {:cursor_cli_sdk, "~> 0.3.0"}
+    {:cursor_cli_sdk, "~> 0.5.0"}
   ]
 end
 ```
@@ -62,7 +62,7 @@ options =
 ```
 
 `cwd` is the only workspace option. It is used as the process cwd and mapped to
-Cursor's `--workspace <cwd>` flag. There is no `:workspace` option.
+Grok's `--cwd <cwd>` flag. There is no `:workspace` option.
 
 ## Real Examples
 

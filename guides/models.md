@@ -1,6 +1,6 @@
 # Models
 
-`CursorCliSdk.Models` wraps `agent models` and parses the output into model
+`CursorCliSdk.Models` wraps `grok models` and parses the output into model
 entries.
 
 ```elixir
@@ -17,13 +17,13 @@ end)
 {:ok, maybe_default} = CursorCliSdk.Models.default_model()
 ```
 
-The function returns `{:ok, nil}` when Cursor does not mark a default model in
+The function returns `{:ok, nil}` when Grok does not mark a default model in
 the command output.
 
 ## Validate a Model
 
 ```elixir
-case CursorCliSdk.Models.validate_model("composer-2.5-fast") do
+case CursorCliSdk.Models.validate_model("grok-4.7") do
   :ok -> :ok
   {:error, {:unknown_model, model}} -> raise "unknown model: #{model}"
 end
@@ -38,9 +38,14 @@ hot paths that need to avoid a subprocess call.
 
 ```elixir
 CursorCliSdk.Models.parse("""
-* composer-2.5-fast Fast Composer
-  other-model Other Model
+Default model: grok-4.7
+
+Available models:
+  - default
+  * grok-4.7 (default)
+  - grok-4.6
 """)
 ```
 
-Lines beginning with `*` are treated as default-model entries.
+Banner lines are skipped. Lines beginning with `*` are treated as default-model
+entries. A trailing `(default)` suffix is stripped from the model id.

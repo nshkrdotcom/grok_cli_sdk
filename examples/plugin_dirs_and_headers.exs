@@ -15,4 +15,4 @@ args =
   )
 
 Helper.assert_arg_pair(args, "--plugin-dir", plugin_dir)
-Helper.assert_arg_pair(args, "-H", "X-Example: cursor")
+Helper.assert_arg_pair(args, "--header", "X-Example: cursor")

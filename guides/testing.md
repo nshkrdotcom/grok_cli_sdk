@@ -18,7 +18,7 @@ The `mix ci` alias wraps the non-live checks.
 
 ## Live Tests
 
-Live tests require the real `agent` binary and credentials:
+Live tests require the real `grok` binary and credentials:
 
 ```bash
 mix test.live

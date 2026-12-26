@@ -1,5 +1,5 @@
 defmodule CursorCliSdk.Command do
-  @moduledoc "Synchronous Cursor command helpers built on `cli_subprocess_core`."
+  @moduledoc "Synchronous Grok command helpers built on `cli_subprocess_core`."
 
   alias CliSubprocessCore.Command, as: CoreCommand
   alias CliSubprocessCore.Command.Error, as: CoreCommandError
@@ -35,13 +35,20 @@ defmodule CursorCliSdk.Command do
   def models(opts \\ []), do: run(["models"], opts)
 
   @spec create_chat(keyword()) :: {:ok, String.t()} | {:error, Error.t()}
-  def create_chat(opts \\ []), do: run(["create-chat"], opts)
+  def create_chat(_opts \\ []) do
+    {:error,
+     Error.new(
+       kind: :config_invalid,
+       message:
+         "Grok CLI has no create-chat command. Start a session with a prompt, then resume or list sessions."
+     )}
+  end
 
   @spec status(keyword()) :: {:ok, String.t()} | {:error, Error.t()}
-  def status(opts \\ []), do: run(["status"], opts)
+  def status(opts \\ []), do: run(["whoami"], opts)
 
   @spec list_sessions(keyword()) :: {:ok, String.t()} | {:error, Error.t()}
-  def list_sessions(opts \\ []), do: run(["ls"], opts)
+  def list_sessions(opts \\ []), do: run(["sessions", "list"], opts)
 
   defp invocation(args, opts, nil) do
     with {:ok, command} <- CLI.resolve(opts) do

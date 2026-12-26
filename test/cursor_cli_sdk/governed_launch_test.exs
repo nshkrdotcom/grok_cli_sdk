@@ -13,9 +13,9 @@ defmodule CursorCliSdk.GovernedLaunchTest do
       native_auth_assertion_ref: "native-auth-assertion://cursor/1",
       target_ref: "target://local/1",
       operation_policy_ref: "operation-policy://cursor/1",
-      command: "/authority/bin/agent",
+      command: "/authority/bin/grok",
       cwd: "/workspace",
-      env: %{"CURSOR_API_KEY" => "materialized"},
+      env: %{"XAI_API_KEY" => "materialized"},
       clear_env?: true
     ]
   end
@@ -24,15 +24,15 @@ defmodule CursorCliSdk.GovernedLaunchTest do
     opts = Options.validate!(%Options{governed_authority: authority()})
 
     assert {:ok, invocation} = GovernedLaunch.invocation(["-p", "Hi"], opts)
-    assert invocation.command == "/authority/bin/agent"
+    assert invocation.command == "/authority/bin/grok"
     assert invocation.cwd == "/workspace"
-    assert invocation.env == %{"CURSOR_API_KEY" => "materialized"}
+    assert invocation.env == %{"XAI_API_KEY" => "materialized"}
     assert invocation.clear_env? == true
   end
 
   test "governed options reject command and execution-surface smuggling" do
     assert_raise ArgumentError, ~r/:cli_command/, fn ->
-      Options.validate!(%Options{governed_authority: authority(), cli_command: "agent"})
+      Options.validate!(%Options{governed_authority: authority(), cli_command: "grok"})
     end
 
     assert_raise ArgumentError, ~r/:execution_surface/, fn ->

@@ -5,7 +5,7 @@ surfaces directly. ASM examples stay in `agent_session_manager/examples`.
 
 Prerequisites:
 
-- Cursor Agent CLI (`agent`) installed and authenticated
+- Grok CLI (`grok`) installed and authenticated
 - `mix deps.get`
 - Configure provider credentials before running live examples.
 
@@ -13,13 +13,12 @@ Run one example:
 
 ```bash
 mix run examples/simple_stream.exs
-mix run examples/model_selection.exs -- --model composer-2.5
+mix run examples/model_selection.exs -- --model grok-4.7
 ```
 
 Run all examples:
 
 ```bash
-bash examples/run_all.sh
 bash examples/run_all.sh
 ```
 
@@ -69,5 +68,5 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `promotion_path/sdk_direct_cursor.exs` | SDK-only promotion path, no ASM imports |
 
 Optional skip exit code `20` is reserved for future fleet-only examples. The
-current default suite should pass without skips when the local Cursor CLI is
+current default suite should pass without skips when the local Grok CLI is
 available and authenticated.

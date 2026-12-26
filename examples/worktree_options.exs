@@ -16,5 +16,5 @@ args =
   )
 
 Helper.assert_arg_pair(args, "--worktree", "example-branch")
-Helper.assert_arg_pair(args, "--worktree-base", "main")
+Helper.assert_arg_pair(args, "--worktree-ref", "main")
 Helper.assert_arg(args, "--skip-worktree-setup")

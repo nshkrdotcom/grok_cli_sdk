@@ -7,7 +7,7 @@ defmodule CursorCliSdk.ArgBuilderTest do
   test "build_args/2 matches the core Cursor provider profile argv contract" do
     opts =
       %Options{
-        model: "composer-2.5-fast",
+        model: "grok-4.7",
         mode: :ask,
         cwd: "/tmp/work",
         permission_mode: :bypass,
@@ -27,7 +27,7 @@ defmodule CursorCliSdk.ArgBuilderTest do
     assert {:ok, core_invocation} =
              CoreCursor.build_invocation(
                prompt: prompt,
-               cli_path: "agent",
+               cli_path: "grok",
                model: opts.model,
                mode: opts.mode,
                cwd: opts.cwd,

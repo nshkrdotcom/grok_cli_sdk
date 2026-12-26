@@ -1,6 +1,6 @@
 defmodule CursorCliSdk do
   @moduledoc """
-  Elixir SDK for the Cursor Agent CLI (`agent`).
+  Elixir SDK for the Grok CLI (`grok`) on the Cursor provider slot.
 
   The primary API is `execute/2` for streams and `run/2` for one-shot text
   results.

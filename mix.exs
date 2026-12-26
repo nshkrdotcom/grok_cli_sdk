@@ -4,7 +4,7 @@ defmodule CursorCliSdk.MixProject do
   use Mix.Project
 
   @app :cursor_cli_sdk
-  @version "0.4.2"
+  @version "0.5.0"
   @source_url "https://github.com/nshkrdotcom/cursor_cli_sdk"
   @homepage_url "https://hex.pm/packages/cursor_cli_sdk"
   @docs_url "https://hexdocs.pm/cursor_cli_sdk"
@@ -49,7 +49,7 @@ defmodule CursorCliSdk.MixProject do
 
   defp deps do
     [
-      workspace_dep({:cli_subprocess_core, "~> 0.11.0"}),
+      workspace_dep({:cli_subprocess_core, "~> 0.12.0"}),
       {:jason, "~> 1.4.5"},
       {:zoi, "~> 0.19.0 or ~> 0.20.1"},
       {:ex_doc, "~> 0.40.5", only: :dev, runtime: false},
@@ -59,7 +59,7 @@ defmodule CursorCliSdk.MixProject do
   end
 
   defp description do
-    "Elixir SDK for the Cursor Agent CLI with streaming, governed launch, MCP helpers, and ASM integration."
+    "Elixir SDK for the Grok CLI with streaming, governed launch, MCP helpers, and ASM integration."
   end
 
   defp workspace_dep(committed) do
@@ -79,7 +79,7 @@ defmodule CursorCliSdk.MixProject do
         "HexDocs" => @docs_url,
         "Changelog" => "#{@source_url}/blob/main/CHANGELOG.md",
         "License" => "#{@source_url}/blob/main/LICENSE",
-        "Cursor CLI" => "https://cursor.com/docs/cli/overview"
+        "Grok CLI" => "https://x.ai"
       },
       maintainers: ["nshkrdotcom"],
       files: ~w(lib assets guides examples mix.exs README.md LICENSE CHANGELOG.md),

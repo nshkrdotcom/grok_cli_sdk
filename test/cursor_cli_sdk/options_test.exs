@@ -6,7 +6,7 @@ defmodule CursorCliSdk.OptionsTest do
   test "new/1 normalizes Cursor-native options" do
     assert {:ok, %Options{} = opts} =
              Options.new(
-               model: "composer-2.5-fast",
+               model: "grok-4.7",
                mode: "ask",
                permission_mode: "bypass",
                cwd: "/tmp/work",

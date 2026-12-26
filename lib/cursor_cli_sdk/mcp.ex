@@ -1,5 +1,5 @@
 defmodule CursorCliSdk.MCP do
-  @moduledoc "Cursor MCP command wrappers."
+  @moduledoc "Grok MCP command wrappers."
 
   alias CursorCliSdk.Command
 

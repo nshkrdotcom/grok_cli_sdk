@@ -1,5 +1,5 @@
 defmodule CursorCliSdk.ArgBuilder do
-  @moduledoc "Converts `CursorCliSdk.Options` into Cursor Agent CLI argv."
+  @moduledoc "Converts `CursorCliSdk.Options` into Grok CLI argv."
 
   alias CliSubprocessCore.ProviderFeatures
   alias CursorCliSdk.Options
@@ -9,14 +9,14 @@ defmodule CursorCliSdk.ArgBuilder do
     []
     |> add_required_flags(opts)
     |> add_model(opts)
-    |> add_workspace(opts)
+    |> add_cwd(opts)
     |> add_resume(opts)
     |> add_continue(opts)
     |> add_mode(opts)
     |> add_sandbox(opts)
     |> add_flag("--approve-mcps", opts.approve_mcps)
     |> add_worktree(opts.worktree)
-    |> add_pair("--worktree-base", opts.worktree_base)
+    |> add_pair("--worktree-ref", opts.worktree_base)
     |> add_flag("--skip-worktree-setup", opts.skip_worktree_setup)
     |> add_repeat("--plugin-dir", opts.plugin_dirs)
     |> add_headers(opts.headers)
@@ -24,23 +24,18 @@ defmodule CursorCliSdk.ArgBuilder do
     |> Kernel.++([prompt])
   end
 
-  defp add_required_flags(args, %Options{trust: trust, output_format: output_format} = opts) do
-    args =
-      if trust do
-        args ++ ["-p", "--trust", "--output-format", output_format]
-      else
-        args ++ ["-p", "--output-format", output_format]
-      end
+  defp add_required_flags(args, %Options{output_format: output_format} = opts) do
+    args = args ++ ["-p", "--output-format", output_format]
 
     if opts.stream_partial_output do
-      args ++ ["--stream-partial-output"]
+      args ++ ["--include-partial-messages"]
     else
       args
     end
   end
 
   defp add_model(args, %Options{} = opts), do: add_pair(args, "--model", resolved_model(opts))
-  defp add_workspace(args, %Options{cwd: cwd}), do: add_pair(args, "--workspace", cwd)
+  defp add_cwd(args, %Options{cwd: cwd}), do: add_pair(args, "--cwd", cwd)
   defp add_resume(args, %Options{resume: resume}), do: add_pair(args, "--resume", resume)
 
   defp add_continue(args, %Options{continue: continue?}),
@@ -81,10 +76,10 @@ defmodule CursorCliSdk.ArgBuilder do
   defp add_headers(args, headers) when is_list(headers) do
     Enum.reduce(headers, args, fn
       {name, value}, acc when is_binary(name) and is_binary(value) ->
-        acc ++ ["-H", "#{String.trim(name)}: #{String.trim(value)}"]
+        acc ++ ["--header", "#{String.trim(name)}: #{String.trim(value)}"]
 
       value, acc when is_binary(value) and value != "" ->
-        acc ++ ["-H", value]
+        acc ++ ["--header", value]
 
       _other, acc ->
         acc

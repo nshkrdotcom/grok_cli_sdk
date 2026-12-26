@@ -13,27 +13,27 @@ belongs at the application boundary.
 ```elixir
 options =
   CursorCliSdk.Options.new!(
-    api_key: System.fetch_env!("CURSOR_API_KEY"),
+    api_key: System.fetch_env!("XAI_API_KEY"),
     permission_mode: :bypass
   )
 ```
 
-`api_key` becomes `CURSOR_API_KEY` in the child process environment. It is never
+`api_key` becomes `XAI_API_KEY` in the child process environment. It is never
 placed in argv.
 
 You may also provide an explicit env map:
 
 ```elixir
 CursorCliSdk.Options.new!(
-  env: %{"CURSOR_API_KEY" => System.fetch_env!("CURSOR_API_KEY")}
+  env: %{"XAI_API_KEY" => System.fetch_env!("XAI_API_KEY")}
 )
 ```
 
 ## CLI Login
 
-If the local Cursor CLI is already authenticated, omit `api_key` and `env`.
+If the local Grok CLI is already authenticated, omit `api_key` and `env`.
 The child process inherits the surrounding process environment according to the
-underlying command transport.
+underlying command transport. Run `grok login` on the target host when needed.
 
 ## Governed
 
@@ -42,9 +42,9 @@ Governed launch rejects caller-owned auth and placement fields:
 ```elixir
 authority =
   CliSubprocessCore.GovernedAuthority.new!(
-    command: "agent",
+    command: "grok",
     cwd: "/workspace/app",
-    env: %{"CURSOR_API_KEY" => token},
+    env: %{"XAI_API_KEY" => token},
     clear_env?: true
   )
 
@@ -56,7 +56,7 @@ When `governed_authority` is present, do not also set `api_key`, `env`, `cwd`,
 
 ## Exit Codes
 
-`CursorCliSdk.Error.from_exit_code/1` maps known Cursor CLI exits:
+`CursorCliSdk.Error.from_exit_code/1` maps known CLI exits:
 
 | Exit | Kind |
 | --- | --- |
