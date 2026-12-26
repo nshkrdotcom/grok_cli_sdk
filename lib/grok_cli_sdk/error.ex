@@ -62,6 +62,27 @@ defmodule GrokCliSdk.Error do
   def from_exit_code(code),
     do: new(kind: :command_failed, message: "CLI exited with code #{code}", exit_code: code)
 
+  @doc """
+  True when the Grok CLI refused native `--json-schema` because the current
+  login uses Cursor-managed inference.
+  """
+  @spec structured_output_blocked?(term()) :: boolean()
+  def structured_output_blocked?(%__MODULE__{} = error) do
+    structured_output_blocked_text?(error.message) or
+      structured_output_blocked_text?(error.details)
+  end
+
+  def structured_output_blocked?(%{message: message} = event) do
+    structured_output_blocked_text?(message) or
+      structured_output_blocked_text?(Map.get(event, :details)) or
+      structured_output_blocked_text?(Map.get(event, :stderr))
+  end
+
+  def structured_output_blocked?(text) when is_binary(text),
+    do: structured_output_blocked_text?(text)
+
+  def structured_output_blocked?(_other), do: false
+
   @spec normalize(term(), keyword()) :: t()
   def normalize(%__MODULE__{} = error, opts) do
     new(
@@ -102,6 +123,13 @@ defmodule GrokCliSdk.Error do
       )
     end
   end
+
+  defp structured_output_blocked_text?(text) when is_binary(text) do
+    String.contains?(text, "Cursor-managed inference") and
+      String.contains?(text, "--json-schema")
+  end
+
+  defp structured_output_blocked_text?(_other), do: false
 
   defp runtime_failure_kind(:auth_error), do: :auth_error
   defp runtime_failure_kind(:cli_not_found), do: :cli_not_found

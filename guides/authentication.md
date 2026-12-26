@@ -19,7 +19,11 @@ options =
 ```
 
 `api_key` becomes `XAI_API_KEY` in the child process environment. It is never
-placed in argv.
+placed in argv. The installed Grok CLI reads `XAI_API_KEY` first, then legacy
+`GROK_CODE_XAI_API_KEY`. Current public docs brand the platform SpaceXSI, and
+an earlier interim brand was SpaceXAI. The credential name stayed
+`XAI_API_KEY`. Keys still come from `console.x.ai` and still start with
+`xai-`. There is no `SPACEXSI_API_KEY`.
 
 You may also provide an explicit env map:
 

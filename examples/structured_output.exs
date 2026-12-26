@@ -1,5 +1,6 @@
 Code.require_file("support/example_helper.exs", __DIR__)
 
+alias GrokCliSdk.Error
 alias GrokCliSdk.Examples.Helper
 alias GrokCliSdk.Types.{ErrorEvent, ResultEvent}
 
@@ -35,15 +36,19 @@ cond do
       Mix.raise("expected structured answer Paris, got #{inspect(result.object)}")
     end
 
-  match?(%ErrorEvent{}, error) ->
-    Mix.raise(
-      "structured output failed: #{error.message}. " <>
-        "Cursor-managed Grok login rejects --json-schema; use xAI authentication."
+  Error.structured_output_blocked?(error) ->
+    IO.puts("structured_output=blocked")
+
+    IO.puts(
+      "Native --json-schema is blocked on this Grok Build 2.0 unified login. " <>
+        "The SDK still emits the flag. Ordinary runs, streaming, tools, and resume are unaffected."
     )
 
+    System.halt(20)
+
+  match?(%ErrorEvent{}, error) ->
+    Mix.raise("structured output failed: #{error.message}")
+
   true ->
-    Mix.raise(
-      "expected ResultEvent.object.answer from --json-schema, got #{inspect(result)}. " <>
-        "Cursor-managed Grok login rejects --json-schema; use xAI authentication."
-    )
+    Mix.raise("expected ResultEvent.object.answer from --json-schema, got #{inspect(result)}")
 end

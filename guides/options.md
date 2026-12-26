@@ -23,7 +23,7 @@ options =
 | `:cwd` | Process cwd and Grok `--cwd <cwd>`. This is the only workspace field. |
 | `:model` | Model name passed as `--model`. |
 | `:reasoning_effort` | Reasoning effort passed as `--reasoning-effort`. Allowed values come from the selected model's catalog entry. |
-| `:api_key` | Materialized as `XAI_API_KEY` in the child env, never argv. |
+| `:api_key` | Materialized as `XAI_API_KEY` in the child env, never argv. The CLI also accepts legacy `GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset. |
 | `:env` | Additional child environment map for standalone runs. |
 | `:timeout_ms` | Stream receive timeout. |
 | `:max_stderr_buffer_bytes` | Tail buffer size for stderr diagnostics. |
@@ -46,7 +46,7 @@ options =
 | `:skip_worktree_setup` | Emits `--skip-worktree-setup`. |
 | `:plugin_dirs` | Repeated `--plugin-dir <path>`. |
 | `:headers` | Repeated `--header <header>`. |
-| `:output_schema` | JSON Schema map emitted as inline `--json-schema`. The conforming object is `ResultEvent.object`. Cursor-managed Grok login rejects this flag. |
+| `:output_schema` | JSON Schema map emitted as inline `--json-schema`. The conforming object is `ResultEvent.object`. Native `--json-schema` is blocked on Grok Build 2.0 unified login when that login uses Cursor-managed inference. |
 | `:max_turns` | Emits `--max-turns <n>`. |
 | `:tools` | Comma-joined `--tools` allowlist of built-in tool ids. |
 | `:disallowed_tools` | Comma-joined `--disallowed-tools` denylist. |

@@ -20,8 +20,9 @@ mix run examples/model_selection.exs -- --model grok-4.7 --effort low
 Live examples default to `grok-4.7` and `--reasoning-effort low`.
 `simple_stream.exs` prints assistant deltas as they arrive.
 `structured_output.exs` requests `--json-schema` and reads
-`ResultEvent.object`. Cursor-managed Grok login rejects that flag; a live
-schema run needs xAI authentication. `headless_tools.exs` exercises
+`ResultEvent.object`. Native `--json-schema` is blocked on this Grok Build
+2.0 unified login; the example then prints the block and exits 20 so
+`run_all.sh` skips it. `headless_tools.exs` exercises
 `--tools`, `--disallowed-tools`, `--allow`, `--deny`, and `--max-turns`.
 `session_resume_continue.exs` resumes a live session by id.
 
@@ -62,7 +63,7 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `simple_stream.exs` | Live `GrokCliSdk.execute/2` stream that prints `1 2 3` deltas as they arrive |
 | `sync_run.exs` | `GrokCliSdk.run/2` blocking API on `grok-4.7` low |
 | `grok_4_7_low.exs` | Live Grok CLI run pinned to `grok-4.7` and `--reasoning-effort low` |
-| `structured_output.exs` | Live `--json-schema` run that reads `ResultEvent.object` |
+| `structured_output.exs` | Live `--json-schema` run that reads `ResultEvent.object`, or skips with exit 20 when the current login blocks the flag |
 | `headless_tools.exs` | Live headless tool allowlist, denylist, permission rules, and `--max-turns` |
 | `model_selection.exs` | `GrokCliSdk.Models`, model validation, `--model` rendering |
 | `mode_agent_plan_ask.exs` | `Options.mode` rendering |
@@ -80,6 +81,6 @@ remote-only example. Passing `--ssh-host` routes examples through the shared
 | `env_api_key.exs` | env/API-key materialization without argv leakage |
 | `promotion_path/sdk_direct_grok.exs` | SDK-only promotion path, no ASM imports |
 
-Optional skip exit code `20` is reserved for future fleet-only examples. The
-current default suite should pass without skips when the local Grok CLI is
-available and authenticated.
+Skip exit code `20` is used when native `--json-schema` is blocked on the
+current Grok Build 2.0 unified login. Other examples should pass when the
+local Grok CLI is available and authenticated.

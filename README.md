@@ -40,8 +40,13 @@ As of 2026-12-25 this roadmap is based on
 - Headless `--tools`, `--disallowed-tools`, `--allow`, `--deny`, `--max-turns`
 - Session resume/continue in the SDK, and ASM exact continuation for `:grok`
 
-`--json-schema` is a CLI contract. Cursor-managed Grok login rejects it; a
-live schema run needs xAI authentication (`XAI_API_KEY` or equivalent).
+Native `--json-schema` is blocked on Grok Build 2.0 unified login. This
+host's current login uses Cursor-managed inference, and the CLI refuses
+the flag. The SDK still emits `--json-schema` and still lifts a
+schema-conforming reply onto `ResultEvent.object` when the CLI accepts
+the flag. Ordinary runs, streaming, tools, and resume work on the current
+login. `examples/structured_output.exs` reports the block and exits 20 so
+`run_all.sh` skips it.
 
 **Deferred: ACP**
 
@@ -113,7 +118,9 @@ end
 The `grok` binary must be available on `PATH`, or pass `cli_command:` in
 standalone options. Authenticate with `grok login` or materialize
 `XAI_API_KEY` through `GrokCliSdk.Options.api_key`, `Options.env`, or a
-governed launch authority.
+governed launch authority. The installed CLI also accepts legacy
+`GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset. Current public docs
+brand the platform SpaceXSI; the API credential name stayed `XAI_API_KEY`.
 
 The package depends on `cli_subprocess_core ~> 0.12.0`. That lower package must
 be available before a Hex-only installation can resolve.
@@ -252,6 +259,7 @@ See [ASM Integration](guides/asm-integration.md).
 | --- | --- |
 | `grok` not found | Install the Grok CLI or pass `cli_command:` |
 | Auth failure / exit 41 | Confirm `grok login` or materialized `XAI_API_KEY` |
+| `--json-schema` refused | Native structured output is blocked on this Grok Build 2.0 unified login |
 | Immediate exit in many concurrent runs | Lower app concurrency or increase `spawn_stagger_ms` |
 | Stream timeout | Increase `timeout_ms` on `GrokCliSdk.Options` |
 | No assistant text from `run/2` | Inspect streaming events with `execute/2` and stderr diagnostics |

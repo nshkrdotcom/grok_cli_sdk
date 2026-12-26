@@ -36,6 +36,13 @@ end
 - `:transport_exit`
 - `:user_cancelled`
 
+## Structured Output Block
+
+`GrokCliSdk.Error.structured_output_blocked?/1` is true when the CLI refuses
+native `--json-schema` on a Grok Build 2.0 unified login that uses
+Cursor-managed inference. The SDK still emits the flag. Ordinary runs do not
+need it.
+
 ## Stream Errors
 
 `execute/2` emits `%GrokCliSdk.Types.ErrorEvent{}` instead of raising.

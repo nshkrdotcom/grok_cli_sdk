@@ -46,7 +46,7 @@ Behavior evidence for `grok_cli_sdk` and the Grok CLI (`grok`) on the
 | `--skip-worktree-setup` | SDK ArgBuilder tests |
 | `--plugin-dir <path>` | SDK ArgBuilder tests |
 | `--header <header>` | SDK ArgBuilder tests |
-| `--json-schema <schema>` | SDK ArgBuilder tests and `examples/structured_output.exs` |
+| `--json-schema <schema>` | SDK ArgBuilder tests and `examples/structured_output.exs`. Native live use is blocked on Grok Build 2.0 unified login when that login uses Cursor-managed inference. |
 | `--max-turns <n>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
 | `--tools <ids>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |
 | `--disallowed-tools <ids>` | SDK ArgBuilder tests and `examples/headless_tools.exs` |

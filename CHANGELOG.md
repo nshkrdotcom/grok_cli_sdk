@@ -19,7 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Parse `grok models` output, map `status` to `grok whoami`, and map session
   listing to `grok sessions list`.
 - Stop invoking `create-chat`; Grok treats that token as a prompt.
-- Materialize `Options.api_key` as `XAI_API_KEY`.
+- Materialize `Options.api_key` as `XAI_API_KEY`. The installed CLI also
+  accepts legacy `GROK_CODE_XAI_API_KEY` when `XAI_API_KEY` is unset.
+  Current public docs brand the platform SpaceXSI; the credential name
+  stayed `XAI_API_KEY`.
 - Require `cli_subprocess_core ~> 0.12.0`.
 - Use a sibling Core checkout for local Mix when that checkout is present.
   Hex packaging still declares the Hex requirement.
@@ -34,6 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `structured_output` onto `ResultEvent.object`.
 - Add live examples for structured output, headless tool controls, and
   session resume.
+- Treat native `--json-schema` as blocked on Grok Build 2.0 unified login.
+  The structured-output example reports that block and exits 20 so
+  `run_all.sh` skips it.
 - Fold the unpublished 0.4.2 dependency refresh onto Core 0.11.0 into this
   release, then move the Core requirement forward to 0.12.0.
 - Refresh the lockfile, including `earmark_parser` 1.4.49.
