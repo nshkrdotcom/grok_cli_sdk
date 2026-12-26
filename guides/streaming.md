@@ -69,3 +69,12 @@ Increase it for long-running prompts:
 ```elixir
 GrokCliSdk.Options.new!(timeout_ms: 600_000)
 ```
+
+## Stopping a dedicated run
+
+`GrokCliSdk.execute_attempt(prompt, options, control)` returns `{:ok, events, handle}`. Consume the stream once. After an early halt call `CliSubprocessCore.Attempt.close(handle, :consumer_closed, 6_000)`.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.
